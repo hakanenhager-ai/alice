@@ -121,7 +121,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                   }}
                   className={`relative flex items-start gap-3 rounded-2xl border p-3 text-left transition-all ${
                     isSelected
-                      ? `bg-white/14 ${char.borderClass} shadow-[0_0_20px_-6px_rgba(255,255,255,0.4)]`
+                      ? `bg-white/15 ${char.borderClass} shadow-[0_0_20px_-6px_rgba(255,255,255,0.4)]`
                       : 'border-white/10 bg-white/5 hover:bg-white/10'
                   }`}
                 >
@@ -134,39 +134,46 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                   >
                     {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
                   </div>
-                  <p className="text-xs leading-relaxed font-medium text-slate-100">
-                    “{char.promise[lang]}”
-                  </p>
+                  <div className="min-w-0 flex-1">
+                    <span
+                      className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-extrabold tracking-wide uppercase ${char.badgeClass}`}
+                    >
+                      {t.iAm} {char.role[lang]}
+                    </span>
+                    <p className="mt-1.5 text-xs leading-relaxed font-medium text-slate-100">
+                      “{char.promise[lang]}”
+                    </p>
+                  </div>
                 </motion.button>
               );
             })}
           </div>
         </div>
 
-        {/* Avslöjad karaktär — 3D-kort */}
+        {/* Avslöjad karaktär — ren presentation med spelarnamn + karaktärsnamn */}
         <motion.div
           key={selected}
           initial={{ scale: 0.96, opacity: 0.7 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-          className={`glass-panel card-3d relative overflow-hidden rounded-3xl border bg-gradient-to-br p-3.5 ${selectedMeta.gradientClass} ${selectedMeta.borderClass}`}
+          className={`glass-panel card-3d relative overflow-hidden rounded-3xl border bg-gradient-to-br p-4 ${selectedMeta.gradientClass} ${selectedMeta.borderClass}`}
         >
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-4">
             <div className="shrink-0">
-              <CharacterAvatar character={selected} size={82} />
+              <CharacterAvatar character={selected} size={86} />
             </div>
             <div className="min-w-0 flex-1">
+              <p className="truncate font-display text-xl font-black text-white">
+                {name.trim() || (lang === 'sv' ? 'Ditt namn' : 'Your name')}
+              </p>
+              <p className="mt-0.5 font-display text-sm font-bold text-amber-200">
+                {selectedMeta.name[lang]}
+              </p>
               <span
-                className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${selectedMeta.badgeClass}`}
+                className={`mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${selectedMeta.badgeClass}`}
               >
                 {t.iAm} {selectedMeta.role[lang]}
               </span>
-              <h2 className="font-display mt-1 text-lg font-extrabold text-white">
-                {selectedMeta.name[lang]}
-              </h2>
-              <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-slate-200/90">
-                {selectedMeta.promise[lang]}
-              </p>
             </div>
           </div>
         </motion.div>
