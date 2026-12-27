@@ -2,11 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Flame, RotateCcw, Sparkles, Timer, Trophy } from 'lucide-react';
 import { CHARACTERS } from '../data/characters';
+import { TEXT } from '../lib/i18n';
 import { sound } from '../lib/audio';
 import { updatePlayerScore } from '../lib/playerService';
-import type { Player } from '../types/game';
+import type { Language, Player } from '../types/game';
 
 interface PaintRosesGameProps {
+  lang: Language;
   player: Player;
   onPlayerUpdated: (player: Player) => void;
   onExit: () => void;
@@ -37,10 +39,12 @@ const INITIAL_SLOTS: BushSlot[] = Array.from({ length: 9 }, (_, i) => ({
 }));
 
 export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
+  lang,
   player,
   onPlayerUpdated,
   onExit,
 }) => {
+  const t = TEXT[lang];
   const [slots, setSlots] = useState<BushSlot[]>(INITIAL_SLOTS);
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(60);
@@ -214,8 +218,8 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
       );
     } else if (slot.type === 'watch') {
       sound.powerUp('time');
-      setTimeLeft((t) => t + 5);
-      spawnBurst(slot.id, '+5 SEK!', '#fbbf24');
+      setTimeLeft((tLeft) => tLeft + 5);
+      spawnBurst(slot.id, `+5 ${t.secShort}`, '#fbbf24');
 
       setSlots((prev) =>
         prev.map((s) =>
@@ -253,7 +257,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
           className="glass-button flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Meny
+          {t.menu}
         </button>
 
         <div className="glass-panel flex items-center gap-2 rounded-2xl px-3.5 py-1.5">
@@ -280,7 +284,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
           <div className="flex items-center gap-2">
             <Flame className={`h-4 w-4 ${feverLeft > 0 ? 'animate-bounce text-amber-300' : 'text-slate-400'}`} />
             <span className="font-display text-xs font-extrabold tracking-wide uppercase">
-              {feverLeft > 0 ? `FEVER MODE! 2x POÄNG (${feverLeft}s)` : `Kombo till Fever: ${combo}/5`}
+              {feverLeft > 0 ? `${t.feverMode} (${feverLeft}s)` : `${t.comboToFever}: ${combo}/5`}
             </span>
           </div>
           {feverLeft === 0 && (
@@ -420,9 +424,9 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
 
       {/* Snabb legend */}
       <div className="mt-3 flex items-center justify-around text-[11px] font-semibold text-slate-300">
-        <span>⚪ Vit ros: +10p</span>
-        <span>🖤 Taggros: -20p</span>
-        <span>⏰ Fickur: +5s</span>
+        <span>{t.rosesLegendWhite}</span>
+        <span>{t.rosesLegendBlack}</span>
+        <span>{t.rosesLegendWatch}</span>
       </div>
 
       {/* Game Over Modal */}
@@ -442,21 +446,21 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
               {isNewRecord && (
                 <div className="mx-auto mb-3 inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-xs font-extrabold text-amber-300">
                   <Sparkles className="h-3.5 w-3.5" />
-                  NYTT PERSONLIGT REKORD!
+                  {t.newRecord}
                 </div>
               )}
 
-              <h2 className="font-display text-2xl font-black text-white">Tiden är ute!</h2>
+              <h2 className="font-display text-2xl font-black text-white">{t.timeUpTitle}</h2>
               <p className="mt-1 text-xs text-slate-300">
-                Hjärter Dam inspekterar dina rosor, {player.name}.
+                {t.timeUpSub} {player.name}.
               </p>
 
               <div className="my-5 rounded-2xl border border-white/10 bg-slate-950/60 p-4">
-                <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">Din poäng</p>
+                <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">{t.yourScore}</p>
                 <p className="font-display mt-1 text-4xl font-black text-rose-300">{score}</p>
                 <div className="mt-2 flex items-center justify-center gap-1.5 text-xs text-amber-300">
                   <Trophy className="h-3.5 w-3.5" />
-                  <span>Bästa: {Math.max(player.high_score_roses, score)} p</span>
+                  <span>{t.best}: {Math.max(player.high_score_roses, score)} p</span>
                 </div>
               </div>
 
@@ -467,7 +471,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                   className="font-display flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rose-500 to-fuchsia-500 py-3.5 text-base font-extrabold text-white shadow-lg active:scale-97"
                 >
                   <RotateCcw className="h-5 w-5" />
-                  Spela igen
+                  {t.playAgain}
                 </button>
                 <button
                   type="button"
@@ -477,7 +481,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                   }}
                   className="glass-button w-full rounded-2xl py-3 text-sm font-bold text-white"
                 >
-                  Till huvudmenyn
+                  {t.toMainMenu}
                 </button>
               </div>
             </motion.div>

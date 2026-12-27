@@ -4,16 +4,25 @@ import { ArrowLeft, BarChart3, Users, RefreshCw } from 'lucide-react';
 import { CHARACTER_LIST } from '../data/characters';
 import { fetchAllPlayers, subscribeToPlayers } from '../lib/playerService';
 import { isSupabaseConfigured } from '../lib/supabase';
+import { TEXT } from '../lib/i18n';
 import { CharacterAvatar } from './CharacterAvatar';
-import type { Player } from '../types/game';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import type { Language, Player } from '../types/game';
 
 interface AdminScreenProps {
+  lang: Language;
+  onChangeLang: (lang: Language) => void;
   onBackToApp: () => void;
 }
 
-export const AdminScreen: React.FC<AdminScreenProps> = ({ onBackToApp }) => {
+export const AdminScreen: React.FC<AdminScreenProps> = ({
+  lang,
+  onChangeLang,
+  onBackToApp,
+}) => {
   const [players, setPlayers] = useState<Player[]>([]);
   const [loading, setLoading] = useState(true);
+  const t = TEXT[lang];
 
   const load = async () => {
     const data = await fetchAllPlayers();
@@ -57,37 +66,42 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ onBackToApp }) => {
       animate={{ opacity: 1 }}
       className="relative z-10 mx-auto flex min-h-dvh w-full max-w-lg flex-col px-4 pt-6 pb-10"
     >
-      <div className="mb-5 flex items-center justify-between">
+      <div className="mb-5 flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={onBackToApp}
           className="glass-button flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Till spelet
+          {t.backToGame}
         </button>
 
         <div className="flex items-center gap-1.5">
           <BarChart3 className="h-5 w-5 text-emerald-300" />
-          <h1 className="font-display text-lg font-extrabold text-white">Konferens-Admin</h1>
+          <h1 className="font-display text-base font-extrabold text-white sm:text-lg">
+            {t.adminTitle}
+          </h1>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setLoading(true);
-            load();
-          }}
-          className="glass-button flex h-9 w-9 items-center justify-center rounded-xl text-slate-200"
-        >
-          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
-        </button>
+        <div className="flex items-center gap-1.5">
+          <LanguageSwitcher lang={lang} onChange={onChangeLang} />
+          <button
+            type="button"
+            onClick={() => {
+              setLoading(true);
+              load();
+            }}
+            className="glass-button flex h-8 w-8 items-center justify-center rounded-xl text-slate-200"
+          >
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+          </button>
+        </div>
       </div>
 
       {!isSupabaseConfigured && (
         <div className="mb-4 rounded-2xl border border-amber-400/40 bg-amber-500/15 p-3 text-xs text-amber-200">
-          Visar lokal demodata. Lägg till <code className="font-bold">VITE_SUPABASE_URL</code> och{' '}
-          <code className="font-bold">VITE_SUPABASE_ANON_KEY</code> för skarp konferensdata.
+          {t.demoMode}: <code className="font-bold">VITE_SUPABASE_URL</code> /{' '}
+          <code className="font-bold">VITE_SUPABASE_ANON_KEY</code>
         </div>
       )}
 
@@ -95,7 +109,7 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ onBackToApp }) => {
       <div className="glass-panel mb-5 flex items-center justify-between rounded-3xl p-5">
         <div>
           <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">
-            Registrerade deltagare
+            {t.registeredPlayers}
           </p>
           <p className="font-display mt-1 text-4xl font-black text-white">{players.length}</p>
         </div>
@@ -107,7 +121,7 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ onBackToApp }) => {
       {/* Karaktärsfördelning */}
       <div className="glass-panel mb-5 rounded-3xl p-5">
         <h2 className="font-display mb-4 text-base font-extrabold text-white">
-          Karaktärsval på resan (%)
+          {t.characterBreakdown}
         </h2>
         <div className="flex flex-col gap-3.5">
           {stats.map((item) => (
@@ -116,10 +130,10 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ onBackToApp }) => {
               <div className="min-w-0 flex-1">
                 <div className="mb-1 flex items-baseline justify-between">
                   <span className="truncate text-sm font-bold text-white">
-                    {item.pct}% {item.pluralName}
+                    {item.pct}% {item.pluralName[lang]}
                   </span>
                   <span className="text-xs font-semibold text-slate-400">
-                    {item.count} st
+                    {item.count}
                   </span>
                 </div>
                 <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-900/80">
@@ -142,7 +156,7 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ onBackToApp }) => {
       {/* Snabb översikt topp 5 */}
       <div className="glass-panel rounded-3xl p-5">
         <h2 className="font-display mb-3 text-base font-extrabold text-white">
-          Topp 5 just nu (Totalpoäng)
+          {t.top5Now}
         </h2>
         <div className="flex flex-col gap-2">
           {topTotal.map((p, idx) => (

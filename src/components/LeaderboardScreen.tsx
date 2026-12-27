@@ -3,22 +3,30 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Crown, RefreshCw, Trophy } from 'lucide-react';
 import { CHARACTERS } from '../data/characters';
 import { fetchAllPlayers, subscribeToPlayers } from '../lib/playerService';
+import { TEXT } from '../lib/i18n';
 import { sound } from '../lib/audio';
 import { CharacterAvatar } from './CharacterAvatar';
-import type { LeaderboardFilter, Player } from '../types/game';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import type { Language, LeaderboardFilter, Player } from '../types/game';
 
 interface LeaderboardScreenProps {
+  lang: Language;
+  onChangeLang: (lang: Language) => void;
   currentPlayer: Player;
   onBack: () => void;
 }
 
 export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
+  lang,
+  onChangeLang,
   currentPlayer,
   onBack,
 }) => {
   const [players, setPlayers] = useState<Player[]>([]);
   const [filter, setFilter] = useState<LeaderboardFilter>('total');
   const [loading, setLoading] = useState(true);
+
+  const t = TEXT[lang];
 
   const loadPlayers = async () => {
     const list = await fetchAllPlayers();
@@ -56,7 +64,7 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
       className="relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-5 pb-8"
     >
       {/* Header */}
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => {
@@ -66,35 +74,38 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
           className="glass-button flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Meny
+          {t.menu}
         </button>
 
         <div className="flex items-center gap-1.5">
           <Trophy className="h-5 w-5 text-amber-300" />
-          <h1 className="font-display text-lg font-extrabold text-white">Topplista</h1>
+          <h1 className="font-display text-lg font-extrabold text-white">{t.leaderboardTitle}</h1>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            sound.tap();
-            setLoading(true);
-            loadPlayers();
-          }}
-          aria-label="Uppdatera topplista"
-          className="glass-button flex h-9 w-9 items-center justify-center rounded-xl text-slate-200"
-        >
-          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
-        </button>
+        <div className="flex items-center gap-1.5">
+          <LanguageSwitcher lang={lang} onChange={onChangeLang} />
+          <button
+            type="button"
+            onClick={() => {
+              sound.tap();
+              setLoading(true);
+              loadPlayers();
+            }}
+            aria-label="Refresh"
+            className="glass-button flex h-8 w-8 items-center justify-center rounded-xl text-slate-200"
+          >
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+          </button>
+        </div>
       </div>
 
       {/* Filterflikar */}
       <div className="glass-panel mb-4 grid grid-cols-3 gap-1.5 rounded-2xl p-1.5">
         {(
           [
-            { id: 'total', label: 'Totalpoäng' },
-            { id: 'hole', label: 'Kaninhålet' },
-            { id: 'roses', label: 'Rosorna' },
+            { id: 'total', label: t.totalScore },
+            { id: 'hole', label: t.holeShort },
+            { id: 'roses', label: t.rosesShort },
           ] as const
         ).map((tab) => (
           <button
@@ -119,16 +130,16 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
       <div className="flex flex-1 flex-col gap-2.5 overflow-y-auto pb-4">
         {loading && players.length === 0 ? (
           <div className="glass-panel rounded-2xl p-8 text-center text-sm text-slate-300">
-            Hämtar poäng från Underlandet...
+            {t.loadingScores}
           </div>
         ) : sortedPlayers.length === 0 ? (
           <div className="glass-panel rounded-2xl p-8 text-center text-sm text-slate-300">
-            Inga spelare ännu. Bli den första att sätta ett rekord!
+            {t.noPlayers}
           </div>
         ) : (
           sortedPlayers.map((p, index) => {
             const isMe = p.id === currentPlayer.id;
-            const meta = CHARACTERS[p.character];
+            const meta = CHARACTERS[p.character] ?? CHARACTERS.alice;
             const score = getDisplayScore(p);
 
             return (
@@ -164,16 +175,18 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
                     </p>
                     {isMe && (
                       <span className="rounded-full bg-emerald-400/25 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200">
-                        Du
+                        {t.you}
                       </span>
                     )}
                   </div>
-                  <p className="truncate text-[11px] text-slate-300">{meta.name}</p>
+                  <p className="truncate text-[11px] text-slate-300">
+                    {meta.name[lang]} · {meta.role[lang]}
+                  </p>
                 </div>
 
                 <div className="text-right">
                   <p className="font-display text-lg font-black text-white">{score}</p>
-                  <p className="text-[10px] font-semibold text-slate-400">poäng</p>
+                  <p className="text-[10px] font-semibold text-slate-400">{t.points}</p>
                 </div>
               </motion.div>
             );

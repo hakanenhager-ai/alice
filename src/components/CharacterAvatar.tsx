@@ -269,6 +269,111 @@ export const CharacterAvatar: React.FC<CharacterAvatarProps> = ({
             </g>
           </g>
         )}
+
+        {character === 'caterpillar' && (
+          <g>
+            <circle cx="70" cy="72" r="56" fill="rgba(6,182,212,0.18)" stroke="rgba(34,211,238,0.45)" strokeWidth="2" />
+            {/* Svamp-piedestal */}
+            <path d="M40 116 C44 102 96 102 100 116 Z" fill="#e11d48" stroke="#fda4af" strokeWidth="1.5" />
+            <circle cx="54" cy="110" r="3" fill="#fff1f2" />
+            <circle cx="72" cy="107" r="2.5" fill="#fff1f2" />
+            <circle cx="86" cy="111" r="2.8" fill="#fff1f2" />
+
+            {/* Glänsande larvkropp i segment */}
+            <ellipse cx="86" cy="96" rx="14" ry="11" fill="#4338ca" stroke="#818cf8" strokeWidth="1.5" />
+            <ellipse cx="70" cy="89" rx="16" ry="13" fill="#0284c7" stroke="#38bdf8" strokeWidth="1.5" />
+            <ellipse cx="58" cy="77" rx="18" ry="15" fill="#06b6d4" stroke="#67e8f9" strokeWidth="1.5" />
+
+            {/* Huvud */}
+            <circle cx="62" cy="56" r="21" fill="#0891b2" stroke="#67e8f9" strokeWidth="1.8" />
+            {/* Antenner */}
+            <path d="M52 38 Q46 24 39 26" fill="none" stroke="#a5f3fc" strokeWidth="2.4" strokeLinecap="round" />
+            <circle cx="38" cy="26" r="3" fill="#fde047" />
+            <path d="M70 36 Q76 22 83 25" fill="none" stroke="#a5f3fc" strokeWidth="2.4" strokeLinecap="round" />
+            <circle cx="84" cy="25" r="3" fill="#fde047" />
+
+            {/* Kloka ögon */}
+            <ellipse cx="54" cy="55" rx="4.5" ry="5" fill="#ecfeff" />
+            <ellipse cx="71" cy="55" rx="4.5" ry="5" fill="#ecfeff" />
+            <circle cx="54" cy="55" r="2.4" fill="#312e81" />
+            <circle cx="71" cy="55" r="2.4" fill="#312e81" />
+            <circle cx="55" cy="53.5" r="1.2" fill="#ffffff" />
+            <circle cx="72" cy="53.5" r="1.2" fill="#ffffff" />
+            <path d="M56 66 Q63 70 70 66" fill="none" stroke="#cffafe" strokeWidth="2" strokeLinecap="round" />
+
+            {/* Svävande fjärilsvinge-gnista (symbol för att växa) */}
+            <g transform="translate(100,38)" filter={`url(#glow-${uid})`}>
+              <path d="M0 10 C-8 0 -14 6 -6 14 C-12 18 -4 24 0 16 C4 24 12 18 6 14 C14 6 8 0 0 10 Z" fill="#a7f3d0" opacity="0.9" />
+            </g>
+          </g>
+        )}
+
+        {character === 'hare' && (
+          <g>
+            <circle cx="70" cy="72" r="56" fill="rgba(245,158,11,0.18)" stroke="rgba(251,191,36,0.45)" strokeWidth="2" />
+            {/* Långa livliga haröron */}
+            <ellipse cx="52" cy="27" rx="8" ry="22" transform="rotate(-18 52 27)" fill="#d97706" stroke="#fbbf24" strokeWidth="1.2" />
+            <ellipse cx="52" cy="28" rx="4" ry="15" transform="rotate(-18 52 28)" fill="#fde68a" />
+            <ellipse cx="88" cy="27" rx="8" ry="22" transform="rotate(18 88 27)" fill="#d97706" stroke="#fbbf24" strokeWidth="1.2" />
+            <ellipse cx="88" cy="28" rx="4" ry="15" transform="rotate(18 88 28)" fill="#fde68a" />
+
+            {/* Festlig turkos väst & guldfluga */}
+            <path d="M41 122 L47 91 C56 85 84 85 93 91 L99 122 Z" fill="#0d9488" />
+            <path d="M60 88 L70 116 L80 88 Z" fill="#fef3c7" />
+            <path d="M70 92 L58 87 L59 97 Z M70 92 L82 87 L81 97 Z" fill="#f59e0b" />
+            <circle cx="70" cy="92" r="3.2" fill="#fde047" />
+
+            {/* Varmt bärnstensfärgat huvud */}
+            <ellipse cx="70" cy="64" rx="23" ry="21" fill="#f59e0b" stroke="#fde68a" strokeWidth="1.5" />
+            <ellipse cx="70" cy="70" rx="14" ry="11" fill="#fef3c7" />
+            {/* Glada välkomnande ögon */}
+            <circle cx="60" cy="58" r="4.3" fill="#1e293b" />
+            <circle cx="80" cy="58" r="4.3" fill="#1e293b" />
+            <circle cx="61.5" cy="56.5" r="1.5" fill="#ffffff" />
+            <circle cx="81.5" cy="56.5" r="1.5" fill="#ffffff" />
+            <polygon points="70,68 66,64 74,64" fill="#ea580c" />
+            <path d="M63 74 Q70 80 77 74" fill="none" stroke="#9a3412" strokeWidth="2.2" strokeLinecap="round" />
+
+            {/* Välkomnande tekopp */}
+            <g transform="translate(96,82)" filter={`url(#glow-${uid})`}>
+              <path d="M2 6 L18 6 C18 16 14 20 10 20 C6 20 2 16 2 6 Z" fill="#14b8a6" stroke="#99f6e4" strokeWidth="1.4" />
+              <path d="M18 9 C22 9 22 14 17 14" fill="none" stroke="#99f6e4" strokeWidth="1.6" />
+              <ellipse cx="10" cy="6" rx="8" ry="2.2" fill="#fef08a" />
+            </g>
+          </g>
+        )}
+
+        {character === 'dormouse' && (
+          <g>
+            <circle cx="70" cy="72" r="56" fill="rgba(139,92,246,0.2)" stroke="rgba(167,139,250,0.45)" strokeWidth="2" />
+            {/* Runda mjuka musöron */}
+            <circle cx="45" cy="44" r="14" fill="#7c3aed" stroke="#c4b5fd" strokeWidth="1.5" />
+            <circle cx="45" cy="44" r="8" fill="#ddd6fe" />
+            <circle cx="95" cy="44" r="14" fill="#7c3aed" stroke="#c4b5fd" strokeWidth="1.5" />
+            <circle cx="95" cy="44" r="8" fill="#ddd6fe" />
+
+            {/* Mysig blå/violett tröja */}
+            <path d="M42 122 L48 92 C56 85 84 85 92 92 L98 122 Z" fill="#4f46e5" />
+            <path d="M56 90 Q70 98 84 90" fill="none" stroke="#fcd34d" strokeWidth="2.5" strokeLinecap="round" />
+
+            {/* Lugnt ansikte */}
+            <ellipse cx="70" cy="66" rx="23" ry="21" fill="#a78bfa" stroke="#ddd6fe" strokeWidth="1.5" />
+            <ellipse cx="70" cy="72" rx="13" ry="10" fill="#ede9fe" />
+            {/* Lugna, vänliga ögon */}
+            <path d="M55 60 Q60 56 65 60" fill="none" stroke="#1e1b4b" strokeWidth="2.8" strokeLinecap="round" />
+            <path d="M75 60 Q80 56 85 60" fill="none" stroke="#1e1b4b" strokeWidth="2.8" strokeLinecap="round" />
+            <ellipse cx="53" cy="66" rx="4" ry="2.2" fill="#f472b6" opacity="0.45" />
+            <ellipse cx="87" cy="66" rx="4" ry="2.2" fill="#f472b6" opacity="0.45" />
+            <circle cx="70" cy="67" r="2.8" fill="#ec4899" />
+            <path d="M64 74 Q70 78 76 74" fill="none" stroke="#312e81" strokeWidth="2" strokeLinecap="round" />
+
+            {/* Varm gyllene lykta/stjärna */}
+            <g transform="translate(97,78)" filter={`url(#glow-${uid})`}>
+              <circle cx="12" cy="14" r="10" fill="#fde68a" opacity="0.35" />
+              <path d="M12 4 L14.5 11 L21 13.5 L14.5 16 L12 23 L9.5 16 L3 13.5 L9.5 11 Z" fill="#fcd34d" />
+            </g>
+          </g>
+        )}
       </svg>
     </div>
   );

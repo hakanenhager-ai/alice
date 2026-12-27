@@ -1,4 +1,14 @@
-export type CharacterId = 'alice' | 'hatter' | 'rabbit' | 'cheshire' | 'queen';
+export type Language = 'sv' | 'en';
+
+export type CharacterId =
+  | 'alice'
+  | 'rabbit'
+  | 'hatter'
+  | 'cheshire'
+  | 'caterpillar'
+  | 'queen'
+  | 'hare'
+  | 'dormouse';
 
 export interface Player {
   id: string;
@@ -21,10 +31,10 @@ export type LeaderboardFilter = 'total' | 'hole' | 'roses';
 
 export interface CharacterMeta {
   id: CharacterId;
-  name: string;
-  pluralName: string;
-  trait: string;
-  description: string;
+  name: Record<Language, string>;
+  pluralName: Record<Language, string>;
+  role: Record<Language, string>;
+  promise: Record<Language, string>;
   primaryColor: string;
   secondaryColor: string;
   accentColor: string;
@@ -32,6 +42,5 @@ export interface CharacterMeta {
   gradientClass: string;
   borderClass: string;
   badgeClass: string;
-  particleLabel: string;
   particleColors: string[];
 }

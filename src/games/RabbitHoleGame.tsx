@@ -2,11 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, RotateCcw, Trophy, Sparkles } from 'lucide-react';
 import { CHARACTERS } from '../data/characters';
+import { TEXT } from '../lib/i18n';
 import { sound } from '../lib/audio';
 import { updatePlayerScore } from '../lib/playerService';
-import type { Player } from '../types/game';
+import type { Language, Player } from '../types/game';
 
 interface RabbitHoleGameProps {
+  lang: Language;
   player: Player;
   onPlayerUpdated: (player: Player) => void;
   onExit: () => void;
@@ -54,10 +56,12 @@ interface FloatingText {
 }
 
 export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
+  lang,
   player,
   onPlayerUpdated,
   onExit,
 }) => {
+  const t = TEXT[lang];
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [score, setScore] = useState(0);
   const [gameOver, setGameOver] = useState(false);
@@ -296,7 +300,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
         ctx.fillStyle = '#f8fafc';
         ctx.font = 'bold 8px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('DRICK', 0, 6);
+        ctx.fillText(t.drinkLabel, 0, 6);
       } else if (ent.kind === 'eat') {
         // Rosa "Ät mig"-kaka
         ctx.shadowColor = '#ec4899';
@@ -311,7 +315,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 8px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('ÄT MIG', 0, 3);
+        ctx.fillText(t.eatLabel, 0, 3);
       } else if (ent.kind === 'hatter_cup') {
         // Lila "Hattmakarens kopp"
         ctx.shadowColor = '#c084fc';
@@ -410,7 +414,13 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
               ? '⏰'
               : player.character === 'cheshire'
                 ? '◡̈'
-                : '♛';
+                : player.character === 'caterpillar'
+                  ? '🦋'
+                  : player.character === 'hare'
+                    ? '☕'
+                    : player.character === 'dormouse'
+                      ? '✦'
+                      : '♛';
       if (player.character === 'hatter') {
         ctx.font = `900 ${Math.round(radius * 0.55)}px Outfit, sans-serif`;
       }
@@ -553,7 +563,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
             giantTimer = 0;
             sound.powerUp('shrink');
             spawnParticles(ent.x, ent.y, '#38bdf8', 14);
-            addFloatingText(ent.x, ent.y, 'KRYMPT!', '#7dd3fc');
+            addFloatingText(ent.x, ent.y, t.shrunk, '#7dd3fc');
             entities.splice(i, 1);
             continue;
           }
@@ -562,7 +572,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
             shrinkTimer = 0;
             sound.powerUp('giant');
             spawnParticles(ent.x, ent.y, '#f472b6', 16);
-            addFloatingText(ent.x, ent.y, 'JÄTTE!', '#f9a8d4');
+            addFloatingText(ent.x, ent.y, t.giant, '#f9a8d4');
             entities.splice(i, 1);
             continue;
           }
@@ -570,7 +580,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
             reverseTimer = 4;
             sound.powerUp('reverse');
             spawnParticles(ent.x, ent.y, '#c084fc', 14);
-            addFloatingText(ent.x, ent.y, 'OMVÄND!', '#d8b4fe');
+            addFloatingText(ent.x, ent.y, t.reversed, '#d8b4fe');
             entities.splice(i, 1);
             continue;
           }
@@ -582,7 +592,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
             shakeTime = 0.16;
             sound.smash();
             spawnParticles(ent.x, ent.y, '#fb923c', 18);
-            addFloatingText(ent.x, ent.y, 'KROSSAD! +20', '#fdba74');
+            addFloatingText(ent.x, ent.y, t.smashed, '#fdba74');
             entities.splice(i, 1);
             continue;
           } else {
@@ -687,11 +697,11 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
           className="glass-button pointer-events-auto flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Meny
+          {t.menu}
         </button>
 
         <div className="glass-panel rounded-2xl px-4 py-1.5 text-center">
-          <p className="text-[10px] font-bold tracking-wider text-slate-300 uppercase">Poäng</p>
+          <p className="text-[10px] font-bold tracking-wider text-slate-300 uppercase">{t.scoreLabel}</p>
           <p className="font-display text-xl font-black text-emerald-300">{score}</p>
         </div>
       </div>
@@ -700,17 +710,17 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
       <div className="pointer-events-none absolute top-18 right-0 left-0 z-20 flex flex-wrap justify-center gap-2 px-4">
         {activeEffects.shrink > 0 && (
           <span className="rounded-full border border-sky-400/50 bg-sky-500/30 px-3 py-1 text-xs font-extrabold text-sky-100 backdrop-blur">
-            Liten ({activeEffects.shrink}s)
+            {t.smallEffect} ({activeEffects.shrink}s)
           </span>
         )}
         {activeEffects.giant > 0 && (
           <span className="rounded-full border border-pink-400/50 bg-pink-500/30 px-3 py-1 text-xs font-extrabold text-pink-100 backdrop-blur">
-            Jätte — Krossar hinder! ({activeEffects.giant}s)
+            {t.giantEffect} ({activeEffects.giant}s)
           </span>
         )}
         {activeEffects.reverse > 0 && (
           <span className="animate-pulse rounded-full border border-purple-400/60 bg-purple-600/40 px-3 py-1 text-xs font-extrabold text-purple-100 backdrop-blur">
-            OMVÄND STYRNING! ({activeEffects.reverse}s)
+            {t.reverseEffect} ({activeEffects.reverse}s)
           </span>
         )}
       </div>
@@ -724,7 +734,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
       {/* Liten styrningshint i botten */}
       {!gameOver && (
         <div className="pointer-events-none absolute right-0 bottom-4 left-0 z-10 text-center text-[11px] font-semibold text-slate-400/80">
-          Tryck vänster/höger sida eller svep för att styra
+          {t.holeHint}
         </div>
       )}
 
@@ -745,21 +755,21 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
               {isNewRecord && (
                 <div className="mx-auto mb-3 inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-xs font-extrabold text-amber-300">
                   <Sparkles className="h-3.5 w-3.5" />
-                  NYTT PERSONLIGT REKORD!
+                  {t.newRecord}
                 </div>
               )}
 
-              <h2 className="font-display text-2xl font-black text-white">Krasch i kaninhålet!</h2>
-              <p className="mt-1 text-xs text-slate-300">Snyggt fall, {player.name}!</p>
+              <h2 className="font-display text-2xl font-black text-white">{t.holeCrashTitle}</h2>
+              <p className="mt-1 text-xs text-slate-300">{t.holeCrashSub} {player.name}!</p>
 
               <div className="my-5 rounded-2xl border border-white/10 bg-slate-950/60 p-4">
-                <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">Din poäng</p>
+                <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">{t.yourScore}</p>
                 <p className="font-display mt-1 text-4xl font-black text-emerald-300">
                   {finalScore}
                 </p>
                 <div className="mt-2 flex items-center justify-center gap-1.5 text-xs text-amber-300">
                   <Trophy className="h-3.5 w-3.5" />
-                  <span>Bästa: {Math.max(player.high_score_hole, finalScore)} p</span>
+                  <span>{t.best}: {Math.max(player.high_score_hole, finalScore)} p</span>
                 </div>
               </div>
 
@@ -770,7 +780,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
                   className="font-display flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 py-3.5 text-base font-extrabold text-slate-950 shadow-lg active:scale-97"
                 >
                   <RotateCcw className="h-5 w-5" />
-                  Spela igen
+                  {t.playAgain}
                 </button>
                 <button
                   type="button"
@@ -780,7 +790,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
                   }}
                   className="glass-button w-full rounded-2xl py-3 text-sm font-bold text-white"
                 >
-                  Till huvudmenyn
+                  {t.toMainMenu}
                 </button>
               </div>
             </motion.div>

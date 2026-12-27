@@ -11,14 +11,21 @@ import {
   registerPlayer,
   restoreCurrentPlayer,
 } from './lib/playerService';
-import type { AppScreen, CharacterId, Player } from './types/game';
+import { getInitialLanguage, saveLanguage, TEXT } from './lib/i18n';
+import type { AppScreen, CharacterId, Language, Player } from './types/game';
 
 export function App() {
+  const [lang, setLang] = useState<Language>(getInitialLanguage);
   const [player, setPlayer] = useState<Player | null>(null);
   const [screen, setScreen] = useState<AppScreen>(() =>
     window.location.pathname === '/admin' ? 'admin' : 'onboarding'
   );
   const [initializing, setInitializing] = useState(true);
+
+  const handleChangeLang = (next: Language) => {
+    setLang(next);
+    saveLanguage(next);
+  };
 
   useEffect(() => {
     const onPopState = () => {
@@ -73,32 +80,46 @@ export function App() {
       {initializing ? (
         <div className="relative z-10 flex min-h-dvh items-center justify-center">
           <div className="glass-panel rounded-2xl px-6 py-4 text-sm font-bold text-slate-200">
-            Öppnar porten till Underlandet...
+            {TEXT[lang].openingGate}
           </div>
         </div>
       ) : screen === 'admin' ? (
-        <AdminScreen onBackToApp={handleExitAdmin} />
+        <AdminScreen
+          lang={lang}
+          onChangeLang={handleChangeLang}
+          onBackToApp={handleExitAdmin}
+        />
       ) : !player || screen === 'onboarding' ? (
-        <OnboardingScreen onComplete={handleOnboardingComplete} />
+        <OnboardingScreen
+          lang={lang}
+          onChangeLang={handleChangeLang}
+          onComplete={handleOnboardingComplete}
+        />
       ) : screen === 'menu' ? (
         <MainMenu
+          lang={lang}
+          onChangeLang={handleChangeLang}
           player={player}
           onNavigate={setScreen}
           onSwitchPlayer={handleSwitchPlayer}
         />
       ) : screen === 'leaderboard' ? (
         <LeaderboardScreen
+          lang={lang}
+          onChangeLang={handleChangeLang}
           currentPlayer={player}
           onBack={() => setScreen('menu')}
         />
       ) : screen === 'game-hole' ? (
         <RabbitHoleGame
+          lang={lang}
           player={player}
           onPlayerUpdated={setPlayer}
           onExit={() => setScreen('menu')}
         />
       ) : (
         <PaintRosesGame
+          lang={lang}
           player={player}
           onPlayerUpdated={setPlayer}
           onExit={() => setScreen('menu')}

@@ -1,18 +1,28 @@
 -- Kör denna SQL i Supabase SQL Editor för projektet "Alice"
--- Skapar tabellen players samt aktiverar Realtime & RLS-policys för konferensspelet.
+-- Skapar/uppdaterar tabellen players för alla 8 karaktärer samt aktiverar Realtime, GRANT & RLS-policys.
 
 CREATE TABLE IF NOT EXISTS public.players (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
-  character TEXT NOT NULL CHECK (character IN ('alice', 'hatter', 'rabbit', 'cheshire', 'queen')),
+  character TEXT NOT NULL,
   high_score_hole INTEGER NOT NULL DEFAULT 0,
   high_score_roses INTEGER NOT NULL DEFAULT 0,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- Uppdatera CHECK-villkor för alla 8 karaktärer
+ALTER TABLE public.players DROP CONSTRAINT IF EXISTS players_character_check;
+ALTER TABLE public.players
+  ADD CONSTRAINT players_character_check
+  CHECK (character IN ('alice', 'hatter', 'rabbit', 'cheshire', 'queen', 'caterpillar', 'hare', 'dormouse'));
+
 -- Index för snabba topplistor
 CREATE INDEX IF NOT EXISTS idx_players_hole ON public.players (high_score_hole DESC);
 CREATE INDEX IF NOT EXISTS idx_players_roses ON public.players (high_score_roses DESC);
+
+-- Tabellrättigheter för anon & authenticated
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.players TO anon, authenticated;
 
 -- Aktivera Row Level Security (RLS)
 ALTER TABLE public.players ENABLE ROW LEVEL SECURITY;
