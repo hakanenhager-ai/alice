@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Trophy, Volume2, VolumeX, ArrowDownCircle, Flower2, LogOut, Sparkles } from 'lucide-react';
 import { CHARACTERS } from '../data/characters';
 import { CharacterAvatar } from './CharacterAvatar';
-import { CellMarkFooter } from './CellMarkFooter';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { TEXT } from '../lib/i18n';
 import { sound } from '../lib/audio';
@@ -44,19 +43,19 @@ export const MainMenu: React.FC<MainMenuProps> = ({
     >
       {/* Toppbar */}
       <div className="mb-4 flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="inline-flex shrink-0 items-center rounded-lg bg-white/95 px-1.5 py-0.5 shadow-sm">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="inline-flex shrink-0 items-center rounded-md bg-white/95 px-1.5 py-0.5 shadow-sm">
             <img
               src="/cellmark-logo.png"
               alt="CellMark"
-              className="h-3.5 w-auto object-contain"
+              className="h-3 w-auto object-contain"
             />
           </span>
-          <span className="truncate font-display text-xs font-extrabold tracking-wide text-white/90 sm:text-sm">
-            {t.appTitle}
+          <span className="truncate font-display text-[11px] font-bold tracking-wide text-slate-200 sm:text-xs">
+            {t.conferenceBadge}
           </span>
           {!isSupabaseConfigured && (
-            <span className="shrink-0 rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-200">
+            <span className="shrink-0 rounded-full border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-200">
               {t.demoMode}
             </span>
           )}
@@ -227,8 +226,6 @@ export const MainMenu: React.FC<MainMenuProps> = ({
           </div>
         </motion.button>
       </div>
-
-      <CellMarkFooter lang={lang} className="mt-4" />
     </motion.div>
   );
 };
