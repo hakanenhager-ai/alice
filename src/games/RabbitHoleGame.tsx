@@ -798,16 +798,18 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
       </div>
 
       {/* Spelcanvas */}
-      <canvas
-        ref={canvasRef}
-        className="block h-full w-full flex-1 touch-none select-none"
-      />
+      <div className="relative min-h-0 flex-1 w-full overflow-hidden">
+        <canvas
+          ref={canvasRef}
+          className="block h-full w-full touch-none select-none"
+        />
+      </div>
 
       {/* Liten styrningshint + CellMark footer i botten */}
       {!gameOver && (
-        <div className="pointer-events-none absolute right-0 bottom-3 left-0 z-10 flex flex-col items-center gap-0.5 text-center">
-          <span className="text-[11px] font-semibold text-slate-400/80">{t.holeHint}</span>
-          <CellMarkFooter lang={lang} className="pt-0.5" />
+        <div className="shrink-0 bg-[#070a14] px-3 pt-1.5 pb-2.5 text-center">
+          <p className="text-[11px] font-semibold text-slate-400/90">{t.holeHint}</p>
+          <CellMarkFooter lang={lang} className="pt-1" />
         </div>
       )}
 
