@@ -51,21 +51,27 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       animate={{ opacity: 1, y: 0 }}
       className="relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-4 pb-8"
     >
-      {/* Topprad med badge & språkväljare */}
-      <div className="mb-3 flex items-center justify-between">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-fuchsia-400/35 bg-fuchsia-500/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-fuchsia-200">
-          <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-          {t.conferenceBadge}
+      {/* Välkomstbild + header */}
+      <div className="hero-rim-glow relative mb-4 overflow-hidden rounded-3xl border border-amber-300/35">
+        <img
+          src="/wonderland-hero.jpg"
+          alt="Alice i Underlandet"
+          className="h-44 w-full object-cover object-center sm:h-48"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#060913] via-[#060913]/40 to-transparent" />
+        <div className="absolute top-3 right-3 left-3 flex items-center justify-between">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/40 bg-slate-950/65 px-3 py-1 text-[11px] font-semibold tracking-wide text-cyan-200 backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+            {t.conferenceBadge}
+          </div>
+          <LanguageSwitcher lang={lang} onChange={onChangeLang} />
         </div>
-        <LanguageSwitcher lang={lang} onChange={onChangeLang} />
-      </div>
-
-      {/* Välkomstheader */}
-      <div className="mb-4 text-center">
-        <h1 className="font-display bg-gradient-to-br from-white via-sky-100 to-fuchsia-200 bg-clip-text text-2xl leading-tight font-extrabold text-transparent sm:text-3xl">
-          {t.welcomeTitle}
-        </h1>
-        <p className="mt-1 text-sm font-medium text-slate-300">{t.welcomeSub}</p>
+        <div className="absolute right-4 bottom-3 left-4 text-center">
+          <h1 className="font-display bg-gradient-to-r from-white via-amber-100 to-cyan-200 bg-clip-text text-2xl leading-tight font-extrabold text-transparent drop-shadow sm:text-3xl">
+            {t.welcomeTitle}
+          </h1>
+          <p className="mt-0.5 text-xs font-semibold text-slate-200 sm:text-sm">{t.welcomeSub}</p>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-3.5">
