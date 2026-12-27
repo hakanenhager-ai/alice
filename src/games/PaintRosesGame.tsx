@@ -302,9 +302,9 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
         </div>
       </div>
 
-      {/* 3x3 Rosenbuske-rutnät */}
+      {/* 3x3 Rosenbuske-rutnät som fyller upp hela ytan */}
       <div
-        className={`glass-panel relative grid flex-1 grid-cols-3 gap-3 rounded-3xl border p-3.5 transition-all ${
+        className={`glass-panel relative grid flex-1 grid-cols-3 grid-rows-3 gap-2.5 rounded-3xl border p-2.5 transition-all ${
           feverLeft > 0 ? 'border-amber-400/60 shadow-[0_0_35px_-8px_rgba(251,191,36,0.45)]' : 'border-emerald-400/25'
         }`}
       >
@@ -316,7 +316,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
               key={slot.id}
               type="button"
               onPointerDown={() => handleTapSlot(slot)}
-              className="relative flex aspect-square items-center justify-center overflow-visible rounded-2xl border border-emerald-400/25 bg-gradient-to-b from-emerald-900/55 to-emerald-950/85 shadow-inner transition active:scale-95"
+              className="relative flex h-full w-full items-center justify-center overflow-visible rounded-2xl border border-emerald-400/25 bg-gradient-to-b from-emerald-900/55 to-emerald-950/85 shadow-inner transition active:scale-95"
             >
               {/* Buskblad-bakgrund */}
               <div className="pointer-events-none absolute inset-2 rounded-xl bg-[radial-gradient(circle_at_30%_30%,rgba(52,211,153,0.22),transparent_70%)]" />
@@ -331,7 +331,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                     transition={{ type: 'spring', stiffness: 420, damping: 20 }}
                     className="pointer-events-none relative flex items-center justify-center"
                   >
-                    <svg viewBox="0 0 80 80" className="h-16 w-16 drop-shadow-[0_8px_12px_rgba(0,0,0,0.45)]">
+                    <svg viewBox="0 0 80 80" className="h-20 w-20 drop-shadow-[0_8px_12px_rgba(0,0,0,0.45)] sm:h-24 sm:w-24">
                       <circle cx="40" cy="40" r="24" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="2" />
                       <path d="M40 20 C52 20 58 30 52 40 C58 50 48 58 40 54 C32 58 22 50 28 40 C22 30 28 20 40 20 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
                       <path d="M32 38 Q40 28 48 38 Q40 48 32 38 Z" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="1.3" />
@@ -348,7 +348,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                     exit={{ scale: 0.4, opacity: 0 }}
                     className="pointer-events-none relative flex items-center justify-center"
                   >
-                    <svg viewBox="0 0 80 80" className="h-16 w-16 drop-shadow-[0_0_16px_rgba(244,63,94,0.8)]">
+                    <svg viewBox="0 0 80 80" className="h-20 w-20 drop-shadow-[0_0_16px_rgba(244,63,94,0.8)] sm:h-24 sm:w-24">
                       <circle cx="40" cy="40" r="25" fill="#e11d48" stroke="#fda4af" strokeWidth="2" />
                       <path d="M40 20 C52 20 58 30 52 40 C58 50 48 58 40 54 C32 58 22 50 28 40 C22 30 28 20 40 20 Z" fill="#f43f5e" stroke="#fecdd3" strokeWidth="1.5" />
                       <circle cx="40" cy="39" r="5.5" fill="#fbbf24" />
@@ -365,7 +365,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                     transition={{ type: 'spring', stiffness: 400, damping: 22 }}
                     className="pointer-events-none relative flex items-center justify-center"
                   >
-                    <svg viewBox="0 0 80 80" className="h-16 w-16 drop-shadow-[0_0_14px_rgba(220,38,38,0.6)]">
+                    <svg viewBox="0 0 80 80" className="h-20 w-20 drop-shadow-[0_0_14px_rgba(220,38,38,0.6)] sm:h-24 sm:w-24">
                       <polygon points="40,10 47,26 65,20 55,36 70,46 53,52 58,68 40,58 22,68 27,52 10,46 25,36 15,20 33,26" fill="#18181b" stroke="#dc2626" strokeWidth="2.2" />
                       <circle cx="40" cy="40" r="11" fill="#450a0a" stroke="#ef4444" strokeWidth="1.5" />
                       <path d="M35 35 L45 45 M45 35 L35 45" stroke="#fca5a5" strokeWidth="2.5" strokeLinecap="round" />
@@ -382,7 +382,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                     transition={{ duration: 0.35 }}
                     className="pointer-events-none relative flex items-center justify-center"
                   >
-                    <svg viewBox="0 0 80 80" className="h-15 w-15 drop-shadow-[0_0_16px_rgba(251,191,36,0.85)]">
+                    <svg viewBox="0 0 80 80" className="h-18 w-18 drop-shadow-[0_0_16px_rgba(251,191,36,0.85)] sm:h-22 sm:w-22">
                       <rect x="35" y="9" width="10" height="8" rx="2" fill="#f59e0b" />
                       <circle cx="40" cy="43" r="23" fill="#f59e0b" stroke="#fef08a" strokeWidth="2.5" />
                       <circle cx="40" cy="43" r="17" fill="#fffbeb" />

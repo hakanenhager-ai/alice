@@ -55,6 +55,24 @@ interface FloatingText {
   life: number;
 }
 
+function drawRoundedRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+
 export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
   lang,
   player,
@@ -93,8 +111,8 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
+      width = rect.width || window.innerWidth;
+      height = rect.height || window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -106,7 +124,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
 
     // Speltillstånd
     let playerX = width / 2;
-    const playerY = Math.max(135, height * 0.22);
+    let playerY = Math.max(135, height * 0.22);
     let targetDir = 0; // -1 vänster, 1 höger
     let pointerActive = false;
     let lastPointerX: number | null = null;
@@ -266,8 +284,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
         ctx.shadowColor = '#34d399';
         ctx.shadowBlur = 14;
         ctx.fillStyle = '#10b981';
-        ctx.beginPath();
-        ctx.roundRect(-12, -8, 22, 16, [2, 2, 10, 10]);
+        drawRoundedRect(ctx, -12, -8, 22, 16, 6);
         ctx.fill();
         ctx.strokeStyle = '#a7f3d0';
         ctx.lineWidth = 2.5;
@@ -282,8 +299,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
         ctx.shadowColor = '#f43f5e';
         ctx.shadowBlur = 10;
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.roundRect(-10, -14, 20, 28, 4);
+        drawRoundedRect(ctx, -10, -14, 20, 28, 4);
         ctx.fill();
         ctx.fillStyle = '#e11d48';
         ctx.font = 'bold 14px Outfit, sans-serif';
@@ -295,8 +311,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
         ctx.shadowColor = '#38bdf8';
         ctx.shadowBlur = 16;
         ctx.fillStyle = '#0ea5e9';
-        ctx.beginPath();
-        ctx.roundRect(-10, -6, 20, 20, 6);
+        drawRoundedRect(ctx, -10, -6, 20, 20, 6);
         ctx.fill();
         ctx.fillStyle = '#bae6fd';
         ctx.fillRect(-4, -14, 8, 9);
@@ -309,8 +324,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
         ctx.shadowColor = '#ec4899';
         ctx.shadowBlur = 16;
         ctx.fillStyle = '#f472b6';
-        ctx.beginPath();
-        ctx.roundRect(-13, -10, 26, 20, 6);
+        drawRoundedRect(ctx, -13, -10, 26, 20, 6);
         ctx.fill();
         ctx.strokeStyle = '#fbcfe8';
         ctx.lineWidth = 2;
@@ -324,8 +338,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
         ctx.shadowColor = '#c084fc';
         ctx.shadowBlur = 18;
         ctx.fillStyle = '#9333ea';
-        ctx.beginPath();
-        ctx.roundRect(-12, -8, 22, 16, [2, 2, 10, 10]);
+        drawRoundedRect(ctx, -12, -8, 22, 16, 6);
         ctx.fill();
         ctx.strokeStyle = '#f3e8ff';
         ctx.lineWidth = 2;
@@ -341,8 +354,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
         ctx.fillStyle = '#7c2d12';
         ctx.strokeStyle = '#fb923c';
         ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(-20, -14, 40, 24, 6);
+        drawRoundedRect(ctx, -20, -14, 40, 24, 6);
         ctx.fill();
         ctx.stroke();
         // Bordsben / armstöd
@@ -356,8 +368,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
         ctx.fillStyle = '#f8fafc';
         ctx.strokeStyle = '#dc2626';
         ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.roundRect(-16, -22, 32, 44, 5);
+        drawRoundedRect(ctx, -16, -22, 32, 44, 5);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#18181b';
@@ -419,6 +430,11 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
 
     const loop = (now: number) => {
       if (!isRunning) return;
+      if (width === 0 || height === 0) {
+        resize();
+        playerX = width / 2;
+        playerY = Math.max(135, height * 0.22);
+      }
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       elapsed += dt;
@@ -714,7 +730,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
       {/* Spelcanvas */}
       <canvas
         ref={canvasRef}
-        className="h-full w-full touch-none select-none"
+        className="block h-full w-full flex-1 touch-none select-none"
       />
 
       {/* Liten styrningshint i botten */}
