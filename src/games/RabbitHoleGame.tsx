@@ -493,7 +493,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
         playerX = width / 2;
         playerY = Math.max(135, height * 0.22);
       }
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      const dt = Math.max(0, Math.min((now - lastTime) / 1000, 0.05));
       lastTime = now;
       elapsed += dt;
 
@@ -564,8 +564,9 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
       const cy = height * 0.45;
       const ringCount = 9;
       for (let i = 0; i < ringCount; i++) {
-        const phase = ((elapsed * 1.4 + i / ringCount) % 1);
-        const r = phase * Math.max(width, height) * 0.85;
+        const rawPhase = (elapsed * 1.4 + i / ringCount) % 1;
+        const phase = rawPhase < 0 ? rawPhase + 1 : rawPhase;
+        const r = Math.max(1, phase * Math.max(width, height) * 0.85);
         ctx.beginPath();
         ctx.ellipse(
           cx + Math.sin(elapsed * 2 + i) * 10,
