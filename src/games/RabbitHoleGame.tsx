@@ -334,13 +334,13 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
                       ? '?'
                       : '✕';
 
-        ctx.font = '900 10px Outfit, sans-serif';
-        const pillW = Math.max(22, ctx.measureText(badgeText).width + 10);
-        const pillY = ent.radius - 5;
-        ctx.fillStyle = isDanger ? '#dc2626' : '#0f172a';
-        drawRoundedRect(ctx, -pillW / 2, pillY - 7, pillW, 14, 7);
+        ctx.font = '900 11px Outfit, sans-serif';
+        const pillW = Math.max(24, ctx.measureText(badgeText).width + 12);
+        const pillY = ent.radius - 2;
+        ctx.fillStyle = isDanger ? '#dc2626' : '#090d1a';
+        drawRoundedRect(ctx, -pillW / 2, pillY - 8, pillW, 16, 8);
         ctx.fill();
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.6;
         ctx.strokeStyle = ringColor;
         ctx.stroke();
 

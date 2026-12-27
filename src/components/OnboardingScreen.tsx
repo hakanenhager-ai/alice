@@ -27,9 +27,31 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       return '';
     }
   });
-  const [selected, setSelected] = useState<CharacterId>('alice');
-  const [hasChosen, setHasChosen] = useState(false);
-  const [isListExpanded, setIsListExpanded] = useState(true);
+  const [selected, setSelected] = useState<CharacterId>(() => {
+    try {
+      const saved = localStorage.getItem('alice_draft_character') as CharacterId | null;
+      if (saved && CHARACTER_LIST.some((c) => c.id === saved)) return saved;
+    } catch {
+      // Ignorera
+    }
+    return 'alice';
+  });
+  const [hasChosen, setHasChosen] = useState(() => {
+    try {
+      const saved = localStorage.getItem('alice_draft_character');
+      return Boolean(saved && CHARACTER_LIST.some((c) => c.id === saved));
+    } catch {
+      return false;
+    }
+  });
+  const [isListExpanded, setIsListExpanded] = useState(() => {
+    try {
+      const saved = localStorage.getItem('alice_draft_character');
+      return !(saved && CHARACTER_LIST.some((c) => c.id === saved));
+    } catch {
+      return true;
+    }
+  });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -207,6 +229,11 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                       setSelected(char.id);
                       setHasChosen(true);
                       setIsListExpanded(false);
+                      try {
+                        localStorage.setItem('alice_draft_character', char.id);
+                      } catch {
+                        // Ignorera
+                      }
                     }}
                     className={`relative flex items-start gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-all ${
                       isSelected

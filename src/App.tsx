@@ -63,6 +63,14 @@ export function App() {
   };
 
   const handleSwitchPlayer = () => {
+    if (player) {
+      try {
+        localStorage.setItem('alice_draft_name', player.name);
+        localStorage.setItem('alice_draft_character', player.character);
+      } catch {
+        // Ignorera
+      }
+    }
     cachePlayer(null);
     setPlayer(null);
     setScreen('onboarding');
