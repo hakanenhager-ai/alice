@@ -124,40 +124,35 @@ export const MainMenu: React.FC<MainMenuProps> = ({
             </p>
           </div>
         </div>
-      </div>
 
-      {/* Topplista-knapp */}
-      <motion.button
-        type="button"
-        whileTap={{ scale: 0.97 }}
-        onClick={() => {
-          sound.tap();
-          onNavigate('leaderboard');
-        }}
-        className="glass-button mb-3 flex w-full items-center justify-between rounded-2xl border border-amber-400/35 bg-gradient-to-r from-amber-500/20 via-fuchsia-500/15 to-purple-500/20 px-3.5 py-2.5 text-left"
-      >
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
-            <Trophy className="h-4 w-4" />
-          </div>
-          <div>
-            <p className="font-display text-sm font-extrabold text-white">
+        {/* Topplista-länk inuti översta rutan */}
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.98 }}
+          onClick={() => {
+            sound.tap();
+            onNavigate('leaderboard');
+          }}
+          className="mt-2.5 flex w-full items-center justify-between rounded-xl border border-amber-400/35 bg-slate-950/55 px-3 py-2 text-left transition hover:bg-slate-950/75"
+        >
+          <div className="flex items-center gap-2">
+            <Trophy className="h-4 w-4 text-amber-300" />
+            <span className="font-display text-sm font-extrabold text-white">
               {t.liveLeaderboard}
-            </p>
-            <p className="text-[11px] text-slate-300">{t.liveLeaderboardSub}</p>
+            </span>
           </div>
-        </div>
-        <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
-          {t.live}
-        </span>
-      </motion.button>
+          <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+            {t.live}
+          </span>
+        </motion.button>
+      </div>
 
       {/* Välj spel */}
       <p className="mb-1.5 px-1 text-[11px] font-bold tracking-wider text-slate-300 uppercase">
         {t.chooseGame}
       </p>
 
-      <div className="flex flex-1 flex-col gap-2.5">
+      <div className="flex flex-col gap-2">
         {/* Spel 1 */}
         <motion.button
           type="button"
@@ -166,29 +161,33 @@ export const MainMenu: React.FC<MainMenuProps> = ({
             sound.tap();
             onNavigate('game-hole');
           }}
-          className="glass-panel card-3d group relative flex flex-1 flex-col justify-between overflow-hidden rounded-2xl border border-emerald-400/40 bg-gradient-to-br from-emerald-500/25 via-teal-600/15 to-purple-700/25 p-3.5 text-left"
+          className="glass-panel card-3d group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-400/40 bg-gradient-to-br from-emerald-500/25 via-teal-600/15 to-purple-700/25 p-3 text-left"
         >
-          <div className="flex items-start justify-between gap-2.5">
+          <div className="flex items-center justify-between gap-2.5">
             <div className="min-w-0 flex-1">
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
-                <Sparkles className="h-2.5 w-2.5" /> {t.endlessFaller}
-              </span>
-              <h2 className="font-display mt-1 text-lg font-black text-white sm:text-xl">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 px-2 py-0.5 text-[9px] font-bold text-emerald-200">
+                  <Sparkles className="h-2.5 w-2.5" /> {t.endlessFaller}
+                </span>
+                <span className="text-[10px] font-bold text-emerald-300">
+                  {t.record}: {player.high_score_hole} p
+                </span>
+              </div>
+              <h2 className="font-display mt-1 text-base font-black text-white sm:text-lg">
                 {t.holeTitle}
               </h2>
-              <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-200/90">
+              <p className="mt-0.5 line-clamp-2 text-[11px] leading-tight text-slate-200/90">
                 {t.holeDesc}
               </p>
             </div>
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/20 text-emerald-300 shadow-inner">
-              <ArrowDownCircle className="h-6 w-6" />
+            <div className="flex flex-col items-end gap-1.5 shrink-0">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-400/20 text-emerald-300 shadow-inner">
+                <ArrowDownCircle className="h-5 w-5" />
+              </div>
+              <span className="rounded-lg bg-emerald-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950">
+                {t.playNow}
+              </span>
             </div>
-          </div>
-          <div className="mt-2.5 flex items-center justify-between text-xs font-bold text-emerald-300">
-            <span>{t.record}: {player.high_score_hole} p</span>
-            <span className="rounded-xl bg-emerald-400 px-3 py-1 text-xs text-slate-950">
-              {t.playNow}
-            </span>
           </div>
         </motion.button>
 
@@ -200,29 +199,33 @@ export const MainMenu: React.FC<MainMenuProps> = ({
             sound.tap();
             onNavigate('game-roses');
           }}
-          className="glass-panel card-3d group relative flex flex-1 flex-col justify-between overflow-hidden rounded-2xl border border-rose-400/40 bg-gradient-to-br from-rose-600/25 via-fuchsia-600/15 to-amber-500/20 p-3.5 text-left"
+          className="glass-panel card-3d group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-rose-400/40 bg-gradient-to-br from-rose-600/25 via-fuchsia-600/15 to-amber-500/20 p-3 text-left"
         >
-          <div className="flex items-start justify-between gap-2.5">
+          <div className="flex items-center justify-between gap-2.5">
             <div className="min-w-0 flex-1">
-              <span className="inline-flex items-center gap-1 rounded-full bg-rose-400/20 px-2 py-0.5 text-[10px] font-bold text-rose-200">
-                <Sparkles className="h-2.5 w-2.5" /> {t.reaction60s}
-              </span>
-              <h2 className="font-display mt-1 text-lg font-black text-white sm:text-xl">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-rose-400/20 px-2 py-0.5 text-[9px] font-bold text-rose-200">
+                  <Sparkles className="h-2.5 w-2.5" /> {t.reaction60s}
+                </span>
+                <span className="text-[10px] font-bold text-rose-300">
+                  {t.record}: {player.high_score_roses} p
+                </span>
+              </div>
+              <h2 className="font-display mt-1 text-base font-black text-white sm:text-lg">
                 {t.rosesTitle}
               </h2>
-              <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-200/90">
+              <p className="mt-0.5 line-clamp-2 text-[11px] leading-tight text-slate-200/90">
                 {t.rosesDesc}
               </p>
             </div>
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-400/20 text-rose-300 shadow-inner">
-              <Flower2 className="h-6 w-6" />
+            <div className="flex flex-col items-end gap-1.5 shrink-0">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-400/20 text-rose-300 shadow-inner">
+                <Flower2 className="h-5 w-5" />
+              </div>
+              <span className="rounded-lg bg-rose-500 px-2.5 py-1 text-[11px] font-extrabold text-white">
+                {t.playNow}
+              </span>
             </div>
-          </div>
-          <div className="mt-2.5 flex items-center justify-between text-xs font-bold text-rose-300">
-            <span>{t.record}: {player.high_score_roses} p</span>
-            <span className="rounded-xl bg-rose-500 px-3 py-1 text-xs text-white">
-              {t.playNow}
-            </span>
           </div>
         </motion.button>
       </div>
