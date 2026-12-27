@@ -204,28 +204,28 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
 
       if (roll < 0.22) {
         kind = 'key';
-        radius = 19;
+        radius = 25;
       } else if (roll < 0.32) {
         kind = 'teacup';
-        radius = 20;
+        radius = 26;
       } else if (roll < 0.45) {
         kind = 'card';
-        radius = 19;
+        radius = 25;
       } else if (roll < 0.50) {
         kind = 'drink';
-        radius = 20;
+        radius = 26;
       } else if (roll < 0.54) {
         kind = 'eat';
-        radius = 20;
+        radius = 26;
       } else if (roll < 0.58) {
         kind = 'hatter_cup';
-        radius = 20;
+        radius = 26;
       } else if (roll < 0.79) {
         kind = 'furniture';
-        radius = 27 + Math.random() * 5;
+        radius = 33 + Math.random() * 4;
       } else {
         kind = 'soldier';
-        radius = 26;
+        radius = 32;
       }
 
       const margin = radius + 16;
@@ -297,21 +297,57 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
       const glow = itemGlowColor[ent.kind];
 
       if (sprite && sprite.complete && sprite.naturalWidth > 0) {
-        ctx.shadowColor = glow;
-        ctx.shadowBlur = 16;
+        const isDanger = ent.kind === 'furniture' || ent.kind === 'soldier';
+        const ringColor = isDanger ? '#ef4444' : glow;
+
+        ctx.shadowColor = ringColor;
+        ctx.shadowBlur = isDanger ? 22 : 16;
         ctx.save();
         ctx.beginPath();
         ctx.arc(0, 0, ent.radius, 0, Math.PI * 2);
         ctx.clip();
-        ctx.rotate(ent.rot * 0.25);
+        ctx.rotate(ent.rot * 0.2);
         ctx.drawImage(sprite, -ent.radius, -ent.radius, ent.radius * 2, ent.radius * 2);
         ctx.restore();
 
+        // Tydlig färgkodad ring (röd för hinder, guld/grön/blå/rosa/lila för bra)
         ctx.beginPath();
         ctx.arc(0, 0, ent.radius, 0, Math.PI * 2);
-        ctx.lineWidth = ent.kind === 'furniture' || ent.kind === 'soldier' ? 3 : 2.2;
-        ctx.strokeStyle = glow;
+        ctx.lineWidth = isDanger ? 4.5 : 3.2;
+        ctx.strokeStyle = ringColor;
         ctx.stroke();
+
+        // Tydlig mikro-etikett så man direkt ser vad det är
+        ctx.shadowBlur = 0;
+        const badgeText =
+          ent.kind === 'key'
+            ? '+10'
+            : ent.kind === 'teacup'
+              ? '+25'
+              : ent.kind === 'card'
+                ? '+5'
+                : ent.kind === 'drink'
+                  ? t.tinyTag
+                  : ent.kind === 'eat'
+                    ? t.giantTag
+                    : ent.kind === 'hatter_cup'
+                      ? '?'
+                      : '✕';
+
+        ctx.font = '900 10px Outfit, sans-serif';
+        const pillW = Math.max(22, ctx.measureText(badgeText).width + 10);
+        const pillY = ent.radius - 5;
+        ctx.fillStyle = isDanger ? '#dc2626' : '#0f172a';
+        drawRoundedRect(ctx, -pillW / 2, pillY - 7, pillW, 14, 7);
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = ringColor;
+        ctx.stroke();
+
+        ctx.fillStyle = isDanger ? '#ffffff' : ringColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(badgeText, 0, pillY + 0.5);
 
         ctx.restore();
         return;

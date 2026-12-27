@@ -92,6 +92,9 @@ export const TEXT = {
     drinkLabel: 'DRICK',
     eatLabel: 'ÄT MIG',
     switchPlayer: 'Byt spelare',
+    changeChoice: 'Ändra',
+    tinyTag: 'LITEN',
+    giantTag: 'JÄTTE',
   },
   en: {
     conferenceBadge: 'CellMark Spring Conf -27',
@@ -164,5 +167,8 @@ export const TEXT = {
     drinkLabel: 'DRINK',
     eatLabel: 'EAT ME',
     switchPlayer: 'Switch player',
+    changeChoice: 'Change',
+    tinyTag: 'TINY',
+    giantTag: 'GIANT',
   },
 } as const;

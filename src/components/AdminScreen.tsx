@@ -6,6 +6,7 @@ import { fetchAllPlayers, subscribeToPlayers } from '../lib/playerService';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { TEXT } from '../lib/i18n';
 import { CharacterAvatar } from './CharacterAvatar';
+import { CellMarkFooter } from './CellMarkFooter';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import type { Language, Player } from '../types/game';
 
@@ -174,6 +175,8 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({
           ))}
         </div>
       </div>
+
+      <CellMarkFooter lang={lang} className="mt-auto pt-4" />
     </motion.div>
   );
 };

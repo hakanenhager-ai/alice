@@ -6,6 +6,7 @@ import { fetchAllPlayers, subscribeToPlayers } from '../lib/playerService';
 import { TEXT } from '../lib/i18n';
 import { sound } from '../lib/audio';
 import { CharacterAvatar } from './CharacterAvatar';
+import { CellMarkFooter } from './CellMarkFooter';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import type { Language, LeaderboardFilter, Player } from '../types/game';
 
@@ -193,6 +194,8 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
           })
         )}
       </div>
+
+      <CellMarkFooter lang={lang} className="pt-2" />
     </motion.div>
   );
 };

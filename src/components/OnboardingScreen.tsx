@@ -20,9 +20,16 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   onChangeLang,
   onComplete,
 }) => {
-  const [name, setName] = useState('');
+  const [name, setName] = useState(() => {
+    try {
+      return localStorage.getItem('alice_draft_name') || '';
+    } catch {
+      return '';
+    }
+  });
   const [selected, setSelected] = useState<CharacterId>('alice');
   const [hasChosen, setHasChosen] = useState(false);
+  const [isListExpanded, setIsListExpanded] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -131,7 +138,13 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
             maxLength={40}
             value={name}
             onChange={(e) => {
-              setName(e.target.value);
+              const val = e.target.value;
+              setName(val);
+              try {
+                localStorage.setItem('alice_draft_name', val);
+              } catch {
+                // Ignorera
+              }
               if (error) setError(null);
             }}
             placeholder={t.namePlaceholder}
@@ -140,57 +153,91 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           {error && <p className="mt-1.5 text-xs font-semibold text-rose-400">{error}</p>}
         </div>
 
-        {/* Kompakt löfteslista */}
+        {/* Löfteslista (fälls ihop efter val, med Ändra-knapp) */}
         <div className="flex min-h-0 flex-1 flex-col">
-          <div className="mb-1.5 flex shrink-0 items-baseline justify-between px-1">
+          <div className="mb-1.5 flex shrink-0 items-center justify-between px-1">
             <p className="text-[11px] font-bold tracking-wider text-slate-200 uppercase">
               {t.choosePromiseLabel}
             </p>
-            <span className="text-[10px] text-slate-400">{t.choosePromiseHint}</span>
+            {hasChosen && !isListExpanded ? (
+              <button
+                type="button"
+                onClick={() => {
+                  sound.tap();
+                  setIsListExpanded(true);
+                }}
+                className="rounded-lg border border-cyan-400/40 bg-cyan-500/20 px-2.5 py-0.5 text-[11px] font-bold text-cyan-200 transition active:scale-95"
+              >
+                {t.changeChoice}
+              </button>
+            ) : (
+              <span className="text-[10px] text-slate-400">{t.choosePromiseHint}</span>
+            )}
           </div>
 
-          <div className="flex flex-1 flex-col gap-1.5 overflow-y-auto pr-1">
-            {CHARACTER_LIST.map((char) => {
-              const isSelected = hasChosen && char.id === selected;
-              return (
-                <motion.button
-                  key={char.id}
-                  type="button"
-                  whileTap={{ scale: 0.985 }}
-                  onClick={() => {
-                    sound.tap();
-                    setSelected(char.id);
-                    setHasChosen(true);
-                  }}
-                  className={`relative flex items-start gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-all ${
-                    isSelected
-                      ? `bg-white/16 ${char.borderClass} shadow-[0_0_16px_-6px_rgba(255,255,255,0.45)]`
-                      : 'border-white/10 bg-white/5 hover:bg-white/10'
-                  }`}
-                >
-                  <div
-                    className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+          {hasChosen && !isListExpanded ? (
+            <div className="glass-panel rounded-2xl border border-emerald-400/40 bg-white/10 p-3">
+              <div className="flex items-start gap-2.5">
+                <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-emerald-300 bg-emerald-400 text-slate-950">
+                  <Check className="h-2.5 w-2.5 stroke-[3]" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span
+                    className={`inline-block rounded-md border px-1.5 py-0 text-[9px] font-extrabold tracking-wide uppercase ${selectedMeta.badgeClass}`}
+                  >
+                    {t.iAm} {selectedMeta.role[lang]}
+                  </span>
+                  <p className="mt-1 text-xs leading-relaxed font-medium text-slate-100">
+                    “{selectedMeta.promise[lang]}”
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-1 flex-col gap-1.5 overflow-y-auto pr-1">
+              {CHARACTER_LIST.map((char) => {
+                const isSelected = hasChosen && char.id === selected;
+                return (
+                  <motion.button
+                    key={char.id}
+                    type="button"
+                    whileTap={{ scale: 0.985 }}
+                    onClick={() => {
+                      sound.tap();
+                      setSelected(char.id);
+                      setHasChosen(true);
+                      setIsListExpanded(false);
+                    }}
+                    className={`relative flex items-start gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-all ${
                       isSelected
-                        ? 'border-emerald-300 bg-emerald-400 text-slate-950'
-                        : 'border-white/25 bg-slate-950/50'
+                        ? `bg-white/16 ${char.borderClass} shadow-[0_0_16px_-6px_rgba(255,255,255,0.45)]`
+                        : 'border-white/10 bg-white/5 hover:bg-white/10'
                     }`}
                   >
-                    {isSelected && <Check className="h-2.5 w-2.5 stroke-[3]" />}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <span
-                      className={`inline-block rounded-md border px-1.5 py-0 text-[9px] font-extrabold tracking-wide uppercase ${char.badgeClass}`}
+                    <div
+                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                        isSelected
+                          ? 'border-emerald-300 bg-emerald-400 text-slate-950'
+                          : 'border-white/25 bg-slate-950/50'
+                      }`}
                     >
-                      {t.iAm} {char.role[lang]}
-                    </span>
-                    <p className="mt-0.5 text-[11px] leading-snug font-medium text-slate-100">
-                      “{char.promise[lang]}”
-                    </p>
-                  </div>
-                </motion.button>
-              );
-            })}
-          </div>
+                      {isSelected && <Check className="h-2.5 w-2.5 stroke-[3]" />}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span
+                        className={`inline-block rounded-md border px-1.5 py-0 text-[9px] font-extrabold tracking-wide uppercase ${char.badgeClass}`}
+                      >
+                        {t.iAm} {char.role[lang]}
+                      </span>
+                      <p className="mt-0.5 text-[11px] leading-snug font-medium text-slate-100">
+                        “{char.promise[lang]}”
+                      </p>
+                    </div>
+                  </motion.button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Startknapp */}
