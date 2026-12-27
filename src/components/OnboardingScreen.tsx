@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { CHARACTER_LIST } from '../data/characters';
 import { CharacterAvatar } from './CharacterAvatar';
+import { CellMarkFooter } from './CellMarkFooter';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { TEXT } from '../lib/i18n';
 import { sound } from '../lib/audio';
@@ -70,17 +71,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 className="h-36 w-full object-cover object-center sm:h-40"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#060913] via-[#060913]/35 to-transparent" />
-              <div className="absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-slate-950/70 py-1 pr-2.5 pl-1.5 text-[10px] font-semibold tracking-wide text-cyan-200 backdrop-blur-md">
-                  <span className="inline-flex items-center rounded-full bg-white/95 px-1.5 py-0.5 shadow-sm">
-                    <img
-                      src="/cellmark-logo.png"
-                      alt="CellMark"
-                      className="h-3.5 w-auto object-contain"
-                    />
-                  </span>
-                  <span>{t.conferenceBadge}</span>
-                </div>
+              <div className="absolute top-2.5 right-2.5 flex items-center justify-end">
                 <LanguageSwitcher lang={lang} onChange={onChangeLang} />
               </div>
               <div className="absolute right-3 bottom-2.5 left-3 text-center">
@@ -99,19 +90,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
               transition={{ type: 'spring', stiffness: 320, damping: 24 }}
               className={`glass-panel card-3d relative overflow-hidden rounded-3xl border bg-gradient-to-br p-3.5 ${selectedMeta.gradientClass} ${selectedMeta.borderClass}`}
             >
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2">
-                  <span className="inline-flex items-center rounded-lg bg-white/95 px-1.5 py-0.5 shadow-sm">
-                    <img
-                      src="/cellmark-logo.png"
-                      alt="CellMark"
-                      className="h-3.5 w-auto object-contain"
-                    />
-                  </span>
-                  <span className="text-[10px] font-bold tracking-wider text-slate-300 uppercase">
-                    {t.conferenceBadge}
-                  </span>
-                </div>
+              <div className="mb-1 flex items-center justify-end">
                 <LanguageSwitcher lang={lang} onChange={onChangeLang} />
               </div>
               <div className="flex items-center gap-3.5">
@@ -224,6 +203,8 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           {submitting ? t.submitting : t.enterWonderland}
           <ArrowRight className="h-5 w-5" />
         </motion.button>
+
+        <CellMarkFooter lang={lang} className="pt-0.5" />
       </form>
     </motion.div>
   );
