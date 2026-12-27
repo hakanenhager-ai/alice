@@ -88,6 +88,9 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
     let height = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    const avatarImg = new Image();
+    avatarImg.src = `/avatars/${player.character}.jpg`;
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       width = rect.width;
@@ -384,47 +387,30 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
       ctx.shadowColor = auraColor;
       ctx.shadowBlur = giantTimer > 0 ? 28 : 18;
 
-      // 3D-sfär för spelaren
-      const grad = ctx.createRadialGradient(-radius * 0.3, -radius * 0.3, radius * 0.15, 0, 0, radius);
-      grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.35, charMeta.primaryColor);
-      grad.addColorStop(1, charMeta.secondaryColor === '#ffffff' ? '#dc2626' : charMeta.secondaryColor);
+      // 3D-sfär med spelarens porträtt
+      if (avatarImg.complete && avatarImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(avatarImg, -radius, -radius, radius * 2, radius * 2);
+        ctx.restore();
+      } else {
+        const grad = ctx.createRadialGradient(-radius * 0.3, -radius * 0.3, radius * 0.15, 0, 0, radius);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.35, charMeta.primaryColor);
+        grad.addColorStop(1, charMeta.secondaryColor === '#ffffff' ? '#dc2626' : charMeta.secondaryColor);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-      ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(0, 0, radius, 0, Math.PI * 2);
-      ctx.fill();
-
       ctx.lineWidth = 3;
-      ctx.strokeStyle = charMeta.accentColor;
+      ctx.strokeStyle = auraColor;
       ctx.stroke();
-
-      // Karaktärssymbol i mitten
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = '#0f172a';
-      ctx.font = `900 ${Math.round(radius * 0.85)}px Outfit, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      const emblem =
-        player.character === 'alice'
-          ? 'A'
-          : player.character === 'hatter'
-            ? '10/6'
-            : player.character === 'rabbit'
-              ? '⏰'
-              : player.character === 'cheshire'
-                ? '◡̈'
-                : player.character === 'caterpillar'
-                  ? '🦋'
-                  : player.character === 'hare'
-                    ? '☕'
-                    : player.character === 'dormouse'
-                      ? '✦'
-                      : '♛';
-      if (player.character === 'hatter') {
-        ctx.font = `900 ${Math.round(radius * 0.55)}px Outfit, sans-serif`;
-      }
-      ctx.fillText(emblem, 0, 1);
 
       ctx.restore();
     };
