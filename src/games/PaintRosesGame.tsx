@@ -128,10 +128,10 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
         let newType: SlotItemType = 'white_rose';
         let duration = 1550;
 
-        if (roll < 0.08) {
+        if (roll < 0.03) {
           newType = 'watch';
           duration = 1250;
-        } else if (roll < 0.27) {
+        } else if (roll < 0.25) {
           newType = 'black_rose';
           duration = 1650;
         } else {
@@ -326,75 +326,67 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                 {slot.type === 'white_rose' && (
                   <motion.div
                     key="white"
-                    initial={{ scale: 0.2, opacity: 0, rotate: -12 }}
-                    animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                    exit={{ scale: 0.5, opacity: 0 }}
-                    transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                    className="pointer-events-none relative flex aspect-square w-[78%] max-h-[82%] items-center justify-center"
+                    initial={{ scale: 0.35, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.6, opacity: 0 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+                    className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl border-2 border-white/90 shadow-[0_0_20px_rgba(255,255,255,0.55)]"
                   >
-                    <div className="h-full w-full overflow-hidden rounded-full border-2 border-white/90 shadow-[0_0_20px_rgba(255,255,255,0.55)]">
-                      <img
-                        src="/items/white-rose.jpg"
-                        alt="Vit ros"
-                        className="h-full w-full object-cover object-center"
-                      />
-                    </div>
+                    <img
+                      src="/items/white-rose.jpg"
+                      alt="Vit ros"
+                      className="h-full w-full object-cover object-center"
+                    />
                   </motion.div>
                 )}
 
                 {slot.type === 'painted_red' && (
                   <motion.div
                     key={`red-${slot.splashId}`}
-                    initial={{ scale: 0.75 }}
-                    animate={{ scale: 1.08 }}
-                    exit={{ scale: 0.4, opacity: 0 }}
-                    className="pointer-events-none relative flex aspect-square w-[82%] max-h-[86%] items-center justify-center"
+                    initial={{ scale: 0.85 }}
+                    animate={{ scale: 1.03 }}
+                    exit={{ scale: 0.6, opacity: 0 }}
+                    className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl border-2 border-rose-300 shadow-[0_0_24px_rgba(244,63,94,0.85)]"
                   >
-                    <div className="h-full w-full overflow-hidden rounded-full border-2 border-rose-300 shadow-[0_0_24px_rgba(244,63,94,0.85)]">
-                      <img
-                        src="/items/red-rose.jpg"
-                        alt="Röd ros"
-                        className="h-full w-full object-cover object-center"
-                      />
-                    </div>
+                    <img
+                      src="/items/red-rose.jpg"
+                      alt="Röd ros"
+                      className="h-full w-full object-cover object-center"
+                    />
                   </motion.div>
                 )}
 
                 {slot.type === 'black_rose' && (
                   <motion.div
                     key="black"
-                    initial={{ scale: 0.2, opacity: 0 }}
+                    initial={{ scale: 0.35, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.4, opacity: 0 }}
+                    exit={{ scale: 0.6, opacity: 0 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                    className="pointer-events-none relative flex aspect-square w-[78%] max-h-[82%] items-center justify-center"
+                    className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl border-2 border-red-500 shadow-[0_0_22px_rgba(220,38,38,0.8)]"
                   >
-                    <div className="h-full w-full overflow-hidden rounded-full border-2 border-red-500 shadow-[0_0_22px_rgba(220,38,38,0.8)]">
-                      <img
-                        src="/items/black-rose.jpg"
-                        alt="Taggros"
-                        className="h-full w-full object-cover object-center"
-                      />
-                    </div>
+                    <img
+                      src="/items/black-rose.jpg"
+                      alt="Taggros"
+                      className="h-full w-full object-cover object-center"
+                    />
                   </motion.div>
                 )}
 
                 {slot.type === 'watch' && (
                   <motion.div
                     key="watch"
-                    initial={{ scale: 0.2, opacity: 0, rotate: 18 }}
-                    animate={{ scale: 1.05, opacity: 1, rotate: [0, -6, 6, 0] }}
-                    exit={{ scale: 0.3, opacity: 0 }}
-                    transition={{ duration: 0.35 }}
-                    className="pointer-events-none relative flex aspect-square w-[76%] max-h-[80%] items-center justify-center"
+                    initial={{ scale: 0.35, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.6, opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl border-2 border-amber-300 shadow-[0_0_22px_rgba(251,191,36,0.85)]"
                   >
-                    <div className="h-full w-full overflow-hidden rounded-full border-2 border-amber-300 shadow-[0_0_22px_rgba(251,191,36,0.85)]">
-                      <img
-                        src="/items/watch.jpg"
-                        alt="Fickur"
-                        className="h-full w-full object-cover object-center"
-                      />
-                    </div>
+                    <img
+                      src="/items/watch.jpg"
+                      alt="Fickur"
+                      className="h-full w-full object-cover object-center"
+                    />
                   </motion.div>
                 )}
               </AnimatePresence>
