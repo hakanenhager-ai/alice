@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, RotateCcw, Trophy, Sparkles } from 'lucide-react';
 import { CHARACTERS } from '../data/characters';
+import { CellMarkFooter } from '../components/CellMarkFooter';
 import { TEXT } from '../lib/i18n';
 import { sound } from '../lib/audio';
 import { updatePlayerScore } from '../lib/playerService';
@@ -802,10 +803,11 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
         className="block h-full w-full flex-1 touch-none select-none"
       />
 
-      {/* Liten styrningshint i botten */}
+      {/* Liten styrningshint + CellMark footer i botten */}
       {!gameOver && (
-        <div className="pointer-events-none absolute right-0 bottom-4 left-0 z-10 text-center text-[11px] font-semibold text-slate-400/80">
-          {t.holeHint}
+        <div className="pointer-events-none absolute right-0 bottom-3 left-0 z-10 flex flex-col items-center gap-0.5 text-center">
+          <span className="text-[11px] font-semibold text-slate-400/80">{t.holeHint}</span>
+          <CellMarkFooter lang={lang} className="pt-0.5" />
         </div>
       )}
 

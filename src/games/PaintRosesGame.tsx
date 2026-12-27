@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Flame, RotateCcw, Sparkles, Timer, Trophy } from 'lucide-react';
 import { CHARACTERS } from '../data/characters';
+import { CellMarkFooter } from '../components/CellMarkFooter';
 import { TEXT } from '../lib/i18n';
 import { sound } from '../lib/audio';
 import { updatePlayerScore } from '../lib/playerService';
@@ -329,7 +330,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                     animate={{ scale: 1, opacity: 1, rotate: 0 }}
                     exit={{ scale: 0.5, opacity: 0 }}
                     transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                    className="pointer-events-none relative flex h-[78%] w-[78%] items-center justify-center"
+                    className="pointer-events-none relative flex aspect-square w-[78%] max-h-[82%] items-center justify-center"
                   >
                     <div className="h-full w-full overflow-hidden rounded-full border-2 border-white/90 shadow-[0_0_20px_rgba(255,255,255,0.55)]">
                       <img
@@ -347,7 +348,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                     initial={{ scale: 0.75 }}
                     animate={{ scale: 1.08 }}
                     exit={{ scale: 0.4, opacity: 0 }}
-                    className="pointer-events-none relative flex h-[82%] w-[82%] items-center justify-center"
+                    className="pointer-events-none relative flex aspect-square w-[82%] max-h-[86%] items-center justify-center"
                   >
                     <div className="h-full w-full overflow-hidden rounded-full border-2 border-rose-300 shadow-[0_0_24px_rgba(244,63,94,0.85)]">
                       <img
@@ -366,7 +367,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.4, opacity: 0 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                    className="pointer-events-none relative flex h-[78%] w-[78%] items-center justify-center"
+                    className="pointer-events-none relative flex aspect-square w-[78%] max-h-[82%] items-center justify-center"
                   >
                     <div className="h-full w-full overflow-hidden rounded-full border-2 border-red-500 shadow-[0_0_22px_rgba(220,38,38,0.8)]">
                       <img
@@ -385,7 +386,7 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                     animate={{ scale: 1.05, opacity: 1, rotate: [0, -6, 6, 0] }}
                     exit={{ scale: 0.3, opacity: 0 }}
                     transition={{ duration: 0.35 }}
-                    className="pointer-events-none relative flex h-[76%] w-[76%] items-center justify-center"
+                    className="pointer-events-none relative flex aspect-square w-[76%] max-h-[80%] items-center justify-center"
                   >
                     <div className="h-full w-full overflow-hidden rounded-full border-2 border-amber-300 shadow-[0_0_22px_rgba(251,191,36,0.85)]">
                       <img
@@ -427,12 +428,13 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
         })}
       </div>
 
-      {/* Snabb legend */}
-      <div className="mt-3 flex items-center justify-around text-[11px] font-semibold text-slate-300">
+      {/* Snabb legend + CellMark footer */}
+      <div className="mt-2.5 flex items-center justify-around text-[11px] font-semibold text-slate-300">
         <span>{t.rosesLegendWhite}</span>
         <span>{t.rosesLegendBlack}</span>
         <span>{t.rosesLegendWatch}</span>
       </div>
+      <CellMarkFooter lang={lang} />
 
       {/* Game Over Modal */}
       <AnimatePresence>

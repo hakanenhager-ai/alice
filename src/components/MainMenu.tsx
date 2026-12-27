@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Trophy, Volume2, VolumeX, ArrowDownCircle, Flower2, LogOut, Sparkles } from 'lucide-react';
 import { CHARACTERS } from '../data/characters';
 import { CharacterAvatar } from './CharacterAvatar';
+import { CellMarkFooter } from './CellMarkFooter';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { TEXT } from '../lib/i18n';
 import { sound } from '../lib/audio';
@@ -226,6 +227,8 @@ export const MainMenu: React.FC<MainMenuProps> = ({
           </div>
         </motion.button>
       </div>
+
+      <CellMarkFooter lang={lang} className="mt-4" />
     </motion.div>
   );
 };
