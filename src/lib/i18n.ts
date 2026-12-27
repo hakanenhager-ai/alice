@@ -22,12 +22,12 @@ export function saveLanguage(lang: Language) {
 
 export const TEXT = {
   sv: {
-    conferenceBadge: 'KONFERENSRESAN',
+    conferenceBadge: 'CellMark Spring Conf -27',
     welcomeTitle: 'Välkommen till Underlandet.',
     welcomeSub: 'Vem är du på dagens resa?',
-    nameLabel: 'Ditt förnamn / smeknamn',
-    namePlaceholder: 'T.ex. Sara, Kalle eller Hatt-Proffset...',
-    nameError: 'Skriv minst 2 tecken för ditt förnamn eller smeknamn.',
+    nameLabel: 'Förnamn och Efternamn',
+    namePlaceholder: 'T.ex. Sara Andersson',
+    nameError: 'Skriv ditt förnamn och efternamn (minst 2 tecken).',
     genericError: 'Något gick fel. Försök igen.',
     choosePromiseLabel: 'Välj ditt löfte för framtiden',
     choosePromiseHint: 'Ditt löfte avslöjar din karaktär',
@@ -94,12 +94,12 @@ export const TEXT = {
     switchPlayer: 'Byt spelare',
   },
   en: {
-    conferenceBadge: 'CONFERENCE TRIP',
+    conferenceBadge: 'CellMark Spring Conf -27',
     welcomeTitle: 'Welcome to Wonderland.',
     welcomeSub: 'Who are you on today’s journey?',
-    nameLabel: 'Your first name / nickname',
-    namePlaceholder: 'E.g. Sara, Alex or MadHatter...',
-    nameError: 'Enter at least 2 characters for your name or nickname.',
+    nameLabel: 'First and Last Name',
+    namePlaceholder: 'E.g. Sara Andersson',
+    nameError: 'Enter your first and last name (at least 2 characters).',
     genericError: 'Something went wrong. Please try again.',
     choosePromiseLabel: 'Choose your promise to the future',
     choosePromiseHint: 'Your promise reveals your character',

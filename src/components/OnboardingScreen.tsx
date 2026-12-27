@@ -134,7 +134,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           <input
             id="player-name"
             type="text"
-            maxLength={22}
+            maxLength={40}
             value={name}
             onChange={(e) => {
               setName(e.target.value);
