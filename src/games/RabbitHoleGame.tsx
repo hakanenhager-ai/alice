@@ -92,7 +92,7 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
   }>({ shrink: 0, giant: 0, reverse: 0 });
   const [runId, setRunId] = useState(0);
 
-  const charMeta = CHARACTERS[player.character];
+  const charMeta = CHARACTERS[player.character] ?? CHARACTERS.alice;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -427,6 +427,9 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
     };
 
     let lastTime = performance.now();
+    let prevShrinkSec = 0;
+    let prevGiantSec = 0;
+    let prevReverseSec = 0;
 
     const loop = (now: number) => {
       if (!isRunning) return;
@@ -445,11 +448,23 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
       if (reverseTimer > 0) reverseTimer = Math.max(0, reverseTimer - dt);
       if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
 
-      setActiveEffects({
-        shrink: Math.ceil(shrinkTimer),
-        giant: Math.ceil(giantTimer),
-        reverse: Math.ceil(reverseTimer),
-      });
+      const shrinkSec = Math.ceil(shrinkTimer);
+      const giantSec = Math.ceil(giantTimer);
+      const reverseSec = Math.ceil(reverseTimer);
+      if (
+        shrinkSec !== prevShrinkSec ||
+        giantSec !== prevGiantSec ||
+        reverseSec !== prevReverseSec
+      ) {
+        prevShrinkSec = shrinkSec;
+        prevGiantSec = giantSec;
+        prevReverseSec = reverseSec;
+        setActiveEffects({
+          shrink: shrinkSec,
+          giant: giantSec,
+          reverse: reverseSec,
+        });
+      }
 
       // Tangentbord
       let kbDir = 0;

@@ -325,34 +325,37 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                 {slot.type === 'white_rose' && (
                   <motion.div
                     key="white"
-                    initial={{ scale: 0.2, opacity: 0, rotate: -15 }}
+                    initial={{ scale: 0.2, opacity: 0, rotate: -12 }}
                     animate={{ scale: 1, opacity: 1, rotate: 0 }}
                     exit={{ scale: 0.5, opacity: 0 }}
                     transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                    className="pointer-events-none relative flex items-center justify-center"
+                    className="pointer-events-none relative flex h-[78%] w-[78%] items-center justify-center"
                   >
-                    <svg viewBox="0 0 80 80" className="h-20 w-20 drop-shadow-[0_8px_12px_rgba(0,0,0,0.45)] sm:h-24 sm:w-24">
-                      <circle cx="40" cy="40" r="24" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="2" />
-                      <path d="M40 20 C52 20 58 30 52 40 C58 50 48 58 40 54 C32 58 22 50 28 40 C22 30 28 20 40 20 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
-                      <path d="M32 38 Q40 28 48 38 Q40 48 32 38 Z" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="1.3" />
-                      <circle cx="40" cy="39" r="5" fill="#fef08a" />
-                    </svg>
+                    <div className="h-full w-full overflow-hidden rounded-full border-2 border-white/90 shadow-[0_0_20px_rgba(255,255,255,0.55)]">
+                      <img
+                        src="/items/white-rose.jpg"
+                        alt="Vit ros"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
                   </motion.div>
                 )}
 
                 {slot.type === 'painted_red' && (
                   <motion.div
                     key={`red-${slot.splashId}`}
-                    initial={{ scale: 0.7 }}
-                    animate={{ scale: 1.12 }}
+                    initial={{ scale: 0.75 }}
+                    animate={{ scale: 1.08 }}
                     exit={{ scale: 0.4, opacity: 0 }}
-                    className="pointer-events-none relative flex items-center justify-center"
+                    className="pointer-events-none relative flex h-[82%] w-[82%] items-center justify-center"
                   >
-                    <svg viewBox="0 0 80 80" className="h-20 w-20 drop-shadow-[0_0_16px_rgba(244,63,94,0.8)] sm:h-24 sm:w-24">
-                      <circle cx="40" cy="40" r="25" fill="#e11d48" stroke="#fda4af" strokeWidth="2" />
-                      <path d="M40 20 C52 20 58 30 52 40 C58 50 48 58 40 54 C32 58 22 50 28 40 C22 30 28 20 40 20 Z" fill="#f43f5e" stroke="#fecdd3" strokeWidth="1.5" />
-                      <circle cx="40" cy="39" r="5.5" fill="#fbbf24" />
-                    </svg>
+                    <div className="h-full w-full overflow-hidden rounded-full border-2 border-rose-300 shadow-[0_0_24px_rgba(244,63,94,0.85)]">
+                      <img
+                        src="/items/red-rose.jpg"
+                        alt="Röd ros"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
                   </motion.div>
                 )}
 
@@ -363,13 +366,15 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.4, opacity: 0 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                    className="pointer-events-none relative flex items-center justify-center"
+                    className="pointer-events-none relative flex h-[78%] w-[78%] items-center justify-center"
                   >
-                    <svg viewBox="0 0 80 80" className="h-20 w-20 drop-shadow-[0_0_14px_rgba(220,38,38,0.6)] sm:h-24 sm:w-24">
-                      <polygon points="40,10 47,26 65,20 55,36 70,46 53,52 58,68 40,58 22,68 27,52 10,46 25,36 15,20 33,26" fill="#18181b" stroke="#dc2626" strokeWidth="2.2" />
-                      <circle cx="40" cy="40" r="11" fill="#450a0a" stroke="#ef4444" strokeWidth="1.5" />
-                      <path d="M35 35 L45 45 M45 35 L35 45" stroke="#fca5a5" strokeWidth="2.5" strokeLinecap="round" />
-                    </svg>
+                    <div className="h-full w-full overflow-hidden rounded-full border-2 border-red-500 shadow-[0_0_22px_rgba(220,38,38,0.8)]">
+                      <img
+                        src="/items/black-rose.jpg"
+                        alt="Taggros"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
                   </motion.div>
                 )}
 
@@ -377,18 +382,18 @@ export const PaintRosesGame: React.FC<PaintRosesGameProps> = ({
                   <motion.div
                     key="watch"
                     initial={{ scale: 0.2, opacity: 0, rotate: 18 }}
-                    animate={{ scale: 1.05, opacity: 1, rotate: [0, -8, 8, 0] }}
+                    animate={{ scale: 1.05, opacity: 1, rotate: [0, -6, 6, 0] }}
                     exit={{ scale: 0.3, opacity: 0 }}
                     transition={{ duration: 0.35 }}
-                    className="pointer-events-none relative flex items-center justify-center"
+                    className="pointer-events-none relative flex h-[76%] w-[76%] items-center justify-center"
                   >
-                    <svg viewBox="0 0 80 80" className="h-18 w-18 drop-shadow-[0_0_16px_rgba(251,191,36,0.85)] sm:h-22 sm:w-22">
-                      <rect x="35" y="9" width="10" height="8" rx="2" fill="#f59e0b" />
-                      <circle cx="40" cy="43" r="23" fill="#f59e0b" stroke="#fef08a" strokeWidth="2.5" />
-                      <circle cx="40" cy="43" r="17" fill="#fffbeb" />
-                      <line x1="40" y1="43" x2="40" y2="31" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
-                      <line x1="40" y1="43" x2="50" y2="43" stroke="#dc2626" strokeWidth="2.5" strokeLinecap="round" />
-                    </svg>
+                    <div className="h-full w-full overflow-hidden rounded-full border-2 border-amber-300 shadow-[0_0_22px_rgba(251,191,36,0.85)]">
+                      <img
+                        src="/items/watch.jpg"
+                        alt="Fickur"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
