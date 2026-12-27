@@ -44,6 +44,13 @@ export const MainMenu: React.FC<MainMenuProps> = ({
       {/* Toppbar */}
       <div className="mb-4 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
+          <span className="inline-flex shrink-0 items-center rounded-lg bg-white/95 px-1.5 py-0.5 shadow-sm">
+            <img
+              src="/cellmark-logo.png"
+              alt="CellMark"
+              className="h-3.5 w-auto object-contain"
+            />
+          </span>
           <span className="truncate font-display text-xs font-extrabold tracking-wide text-white/90 sm:text-sm">
             {t.appTitle}
           </span>

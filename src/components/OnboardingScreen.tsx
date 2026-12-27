@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { CHARACTER_LIST } from '../data/characters';
 import { CharacterAvatar } from './CharacterAvatar';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -70,10 +70,16 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 className="h-36 w-full object-cover object-center sm:h-40"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#060913] via-[#060913]/35 to-transparent" />
-              <div className="absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/40 bg-slate-950/65 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-cyan-200 backdrop-blur-md">
-                  <Sparkles className="h-3 w-3 text-amber-300" />
-                  {t.conferenceBadge}
+              <div className="absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-slate-950/70 py-1 pr-2.5 pl-1.5 text-[10px] font-semibold tracking-wide text-cyan-200 backdrop-blur-md">
+                  <span className="inline-flex items-center rounded-full bg-white/95 px-1.5 py-0.5 shadow-sm">
+                    <img
+                      src="/cellmark-logo.png"
+                      alt="CellMark"
+                      className="h-3.5 w-auto object-contain"
+                    />
+                  </span>
+                  <span>{t.conferenceBadge}</span>
                 </div>
                 <LanguageSwitcher lang={lang} onChange={onChangeLang} />
               </div>
@@ -93,10 +99,19 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
               transition={{ type: 'spring', stiffness: 320, damping: 24 }}
               className={`glass-panel card-3d relative overflow-hidden rounded-3xl border bg-gradient-to-br p-3.5 ${selectedMeta.gradientClass} ${selectedMeta.borderClass}`}
             >
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-[10px] font-bold tracking-wider text-slate-300 uppercase">
-                  {t.conferenceBadge}
-                </span>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2">
+                  <span className="inline-flex items-center rounded-lg bg-white/95 px-1.5 py-0.5 shadow-sm">
+                    <img
+                      src="/cellmark-logo.png"
+                      alt="CellMark"
+                      className="h-3.5 w-auto object-contain"
+                    />
+                  </span>
+                  <span className="text-[10px] font-bold tracking-wider text-slate-300 uppercase">
+                    {t.conferenceBadge}
+                  </span>
+                </div>
                 <LanguageSwitcher lang={lang} onChange={onChangeLang} />
               </div>
               <div className="flex items-center gap-3.5">
