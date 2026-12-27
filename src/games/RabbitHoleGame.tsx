@@ -109,6 +109,35 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
     const avatarImg = new Image();
     avatarImg.src = `/avatars/${player.character}.jpg`;
 
+    const itemSpriteSrc: Record<EntityKind, string> = {
+      key: '/items/key.jpg',
+      teacup: '/items/teacup.jpg',
+      card: '/items/card.jpg',
+      drink: '/items/drink-me.jpg',
+      eat: '/items/eat-me.jpg',
+      hatter_cup: '/items/hatter-cup.jpg',
+      furniture: '/items/furniture.jpg',
+      soldier: '/items/soldier.jpg',
+    };
+
+    const itemGlowColor: Record<EntityKind, string> = {
+      key: '#fbbf24',
+      teacup: '#34d399',
+      card: '#f43f5e',
+      drink: '#38bdf8',
+      eat: '#f472b6',
+      hatter_cup: '#c084fc',
+      furniture: '#fb923c',
+      soldier: '#ef4444',
+    };
+
+    const itemImages: Partial<Record<EntityKind, HTMLImageElement>> = {};
+    (Object.keys(itemSpriteSrc) as EntityKind[]).forEach((k) => {
+      const img = new Image();
+      img.src = itemSpriteSrc[k];
+      itemImages[k] = img;
+    });
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       width = rect.width || window.innerWidth;
@@ -174,28 +203,28 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
 
       if (roll < 0.22) {
         kind = 'key';
-        radius = 15;
+        radius = 19;
       } else if (roll < 0.32) {
         kind = 'teacup';
-        radius = 17;
+        radius = 20;
       } else if (roll < 0.45) {
         kind = 'card';
-        radius = 15;
+        radius = 19;
       } else if (roll < 0.50) {
         kind = 'drink';
-        radius = 16;
+        radius = 20;
       } else if (roll < 0.54) {
         kind = 'eat';
-        radius = 16;
+        radius = 20;
       } else if (roll < 0.58) {
         kind = 'hatter_cup';
-        radius = 16;
+        radius = 20;
       } else if (roll < 0.79) {
         kind = 'furniture';
-        radius = 24 + Math.random() * 6;
+        radius = 27 + Math.random() * 5;
       } else {
         kind = 'soldier';
-        radius = 22;
+        radius = 26;
       }
 
       const margin = radius + 16;
@@ -262,6 +291,31 @@ export const RabbitHoleGame: React.FC<RabbitHoleGameProps> = ({
     const drawEntity = (ent: GameEntity) => {
       ctx.save();
       ctx.translate(ent.x, ent.y);
+
+      const sprite = itemImages[ent.kind];
+      const glow = itemGlowColor[ent.kind];
+
+      if (sprite && sprite.complete && sprite.naturalWidth > 0) {
+        ctx.shadowColor = glow;
+        ctx.shadowBlur = 16;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, ent.radius, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.rotate(ent.rot * 0.25);
+        ctx.drawImage(sprite, -ent.radius, -ent.radius, ent.radius * 2, ent.radius * 2);
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, ent.radius, 0, Math.PI * 2);
+        ctx.lineWidth = ent.kind === 'furniture' || ent.kind === 'soldier' ? 3 : 2.2;
+        ctx.strokeStyle = glow;
+        ctx.stroke();
+
+        ctx.restore();
+        return;
+      }
+
       ctx.rotate(ent.rot);
 
       if (ent.kind === 'key') {
