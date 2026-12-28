@@ -121,6 +121,17 @@ export async function registerPlayer(name: string, character: CharacterId): Prom
   const trimmedName = name.trim();
 
   if (!isSupabaseConfigured || !supabase) {
+    const existingList = getDemoPlayers();
+    const existing = existingList.find(
+      (p) => p.name.trim().toLowerCase() === trimmedName.toLowerCase()
+    );
+    if (existing) {
+      const updated: Player = { ...existing, name: trimmedName, character };
+      saveDemoPlayers(existingList.map((p) => (p.id === existing.id ? updated : p)));
+      cachePlayer(updated);
+      return updated;
+    }
+
     const newPlayer: Player = {
       id: `local-${crypto.randomUUID ? crypto.randomUUID() : Date.now()}`,
       name: trimmedName,
@@ -129,10 +140,37 @@ export async function registerPlayer(name: string, character: CharacterId): Prom
       high_score_roses: 0,
       created_at: new Date().toISOString(),
     };
-    const list = [newPlayer, ...getDemoPlayers()];
+    const list = [newPlayer, ...existingList];
     saveDemoPlayers(list);
     cachePlayer(newPlayer);
     return newPlayer;
+  }
+
+  // Leta efter befintlig spelare med samma namn (skiftlägesokänsligt) för att undvika dubbletter
+  const { data: existingData } = await supabase
+    .from('players')
+    .select('*')
+    .ilike('name', trimmedName)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (existingData) {
+    const existing = existingData as Player;
+    if (existing.character !== character || existing.name !== trimmedName) {
+      const { data: updatedData } = await supabase
+        .from('players')
+        .update({ name: trimmedName, character })
+        .eq('id', existing.id)
+        .select()
+        .single();
+
+      const saved = (updatedData as Player) || { ...existing, name: trimmedName, character };
+      cachePlayer(saved);
+      return saved;
+    }
+    cachePlayer(existing);
+    return existing;
   }
 
   const { data, error } = await supabase
